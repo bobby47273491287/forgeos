@@ -1,0 +1,10 @@
+<%page />
+## Keep Fedora compatibility identifiers for profile detection, with ForgeOS
+## display branding. Installer branding does not replace OS licensing notices.
+replace "^NAME=.*" 'NAME="ForgeOS"' etc/os-release
+replace "^PRETTY_NAME=.*" 'PRETTY_NAME="ForgeOS Studio"' etc/os-release
+% for css in ("usr/share/cockpit/branding/fedora/branding.css", "usr/share/cockpit/branding/fedora-45/branding.css"):
+% if exists(css):
+append ${css} ".anaconda { --brand-default: #237553; --brand-default-light: #a1f3c9; --brand-default-dark: #18543b; --pf-t--global--color--brand--default: #237553; --pf-t--global--color--brand--hover: #18543b; }"
+% endif
+% endfor

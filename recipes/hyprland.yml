@@ -1,0 +1,58 @@
+name: forgeos-hyprland
+description: Experimental ForgeOS Hyprland session with KDE fallback.
+base-image: ghcr.io/ublue-os/bazzite
+image-version: stable
+modules:
+- type: dnf
+  install:
+    packages:
+    - python3-pyside6
+    - konsole
+    - gimp
+    - inkscape
+    - audacity
+    - vlc
+    - filelight
+    - kate
+- type: dnf
+  repos:
+    copr:
+      enable:
+      - craftidore/wayblueorg-hyprland
+  install:
+    packages:
+    - hyprland
+    - waybar
+    - wofi
+    - mako
+    - xdg-desktop-portal-hyprland
+- type: files
+  files:
+  - source: system
+    destination: /
+- type: files
+  files:
+  - source: hyprland
+    destination: /
+- type: script
+  scripts:
+  - finalize.sh
+- type: os-release
+  properties:
+    NAME: ForgeOS
+    PRETTY_NAME: ForgeOS 0.3 Hyprland experimental (Bazzite-based)
+- type: default-flatpaks@v2
+  configurations:
+  - scope: user
+    notify: true
+    install:
+    - com.heroicgameslauncher.hgl
+    - net.davidotek.pupgui2
+    - net.lutris.Lutris
+    - com.usebottles.bottles
+    - com.obsproject.Studio
+    - org.kde.kdenlive
+    - org.kde.krita
+    - org.blender.Blender
+    - org.gnome.World.PikaBackup
+- type: signing

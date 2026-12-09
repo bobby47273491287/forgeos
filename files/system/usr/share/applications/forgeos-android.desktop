@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=Android Apps
+Exec=forgeos open android
+Icon=applications-games
+Terminal=false
+Categories=Utility;

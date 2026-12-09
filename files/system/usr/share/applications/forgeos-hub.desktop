@@ -1,0 +1,12 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=ForgeOS Hub
+GenericName=Gaming and Desktop Toolkit
+Comment=Play, create, back up your files, and maintain your ForgeOS desktop
+Exec=/usr/bin/forgeos-hub
+Icon=forgeos
+Terminal=false
+Categories=System;Settings;
+Keywords=gaming;steam;creator;backup;update;forgeos;
+StartupNotify=true

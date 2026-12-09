@@ -1,0 +1,5 @@
+# Local alpha: preserve the installed local image rather than redirecting updates
+# to the installer's placeholder repository. A published signed update feed must
+# be configured and tested before this image is promoted to a release.
+install -d /etc/forgeos
+printf '%s\n' 'Local alpha ISO: no published ForgeOS update feed is configured.' > /etc/forgeos/local-alpha

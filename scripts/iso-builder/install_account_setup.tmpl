@@ -1,0 +1,9 @@
+<%page />
+## Fedora KDE hides account setup in favor of its first-boot wizard. ForgeOS
+## must create the administrator during installation instead.
+% if not exists("etc/anaconda/conf.d/99-forgeos-accounts.conf"):
+mkdir etc/anaconda/conf.d
+append etc/anaconda/conf.d/99-forgeos-accounts.conf "[User Interface]"
+append etc/anaconda/conf.d/99-forgeos-accounts.conf "hidden_spokes = NetworkSpoke"
+append etc/anaconda/conf.d/99-forgeos-accounts.conf "hidden_webui_pages = anaconda-screen-network"
+% endif

@@ -1,0 +1,6 @@
+[Desktop Entry]
+Name=ForgeOS Hyprland (experimental)
+Comment=Experimental tiling session; KDE remains available as a fallback
+Exec=Hyprland --config /usr/share/forgeos-hyprland/hyprland.conf
+Type=Application
+DesktopNames=Hyprland

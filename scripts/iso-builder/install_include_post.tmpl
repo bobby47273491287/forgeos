@@ -1,0 +1,8 @@
+<%page />
+## A resumed upstream Makefile can include this template twice. Include each
+## post-install script only once, including the Secure Boot enrollment helper.
+% if not exists("etc/forgeos-installer-post-included"):
+append usr/share/anaconda/interactive-defaults.ks "%include /usr/share/anaconda/post-scripts/install_configure_upgrades.ks"
+append usr/share/anaconda/interactive-defaults.ks "%include /usr/share/anaconda/post-scripts/secureboot_enroll_key.ks"
+append etc/forgeos-installer-post-included "included"
+% endif

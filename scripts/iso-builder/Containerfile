@@ -1,0 +1,5 @@
+FROM ghcr.io/jasonn3/build-container-installer:v1.5.0
+COPY local-alpha-updates /build-container-installer/lorax_templates/scripts/post/install_configure_upgrades
+COPY install_include_post.tmpl /build-container-installer/lorax_templates/install_include_post.tmpl
+COPY install_account_setup.tmpl /build-container-installer/lorax_templates/install_account_setup.tmpl
+COPY install_branding.tmpl /build-container-installer/lorax_templates/install_branding.tmpl

@@ -1,0 +1,14 @@
+__pycache__/
+*.py[cod]
+.venv/
+work/
+dist/
+*.iso
+*.qcow2
+*.raw
+*.tar
+*.tar.gz
+*.key
+*.private
+.env
+cosign.password

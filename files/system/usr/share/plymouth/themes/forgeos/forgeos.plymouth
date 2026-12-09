@@ -1,0 +1,28 @@
+[Plymouth Theme]
+Name=ForgeOS
+Description=ForgeOS Studio startup
+ModuleName=two-step
+[two-step]
+ImageDir=/usr/share/plymouth/themes/forgeos
+Font=Noto Sans 12
+TitleFont=Noto Sans 28
+DialogHorizontalAlignment=.5
+DialogVerticalAlignment=.5
+HorizontalAlignment=.5
+VerticalAlignment=.65
+WatermarkHorizontalAlignment=.5
+WatermarkVerticalAlignment=.35
+BackgroundStartColor=0x101718
+BackgroundEndColor=0x162c24
+ProgressBarBackgroundColor=0x30473c
+ProgressBarForegroundColor=0xa1f3c9
+MessageBelowAnimation=true
+[boot-up]
+UseEndAnimation=false
+[shutdown]
+UseEndAnimation=false
+[updates]
+UseProgressBar=true
+ProgressBarShowPercentComplete=true
+Title=Updating ForgeOS
+SubTitle=Keep your computer powered on

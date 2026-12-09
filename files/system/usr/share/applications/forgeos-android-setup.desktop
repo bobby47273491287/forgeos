@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=Set up Android
+Exec=konsole -e forgeos android-setup
+Icon=applications-system
+Terminal=false
+Categories=Utility;
