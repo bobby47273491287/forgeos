@@ -1,0 +1,50 @@
+name: Build signed ForgeOS image
+on:
+  workflow_dispatch:
+    inputs:
+      recipe:
+        description: Desktop edition to build (Hyprland is experimental)
+        required: true
+        default: recipe.yml
+        type: choice
+        options: [recipe.yml, gnome.yml, hyprland.yml]
+permissions:
+  contents: read
+  packages: write
+  id-token: write
+concurrency:
+  group: forgeos-image-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r requirements-dev.txt
+      - run: python scripts/validate.py --require-key
+      - run: python -m unittest discover -s tests -v
+      - name: Check signing secret
+        env:
+          SIGNING_SECRET: ${{ secrets.SIGNING_SECRET }}
+        run: |
+          if [ -z "$SIGNING_SECRET" ]; then
+            echo 'Set the SIGNING_SECRET repository Actions secret first; see docs/BUILD.md.'
+            exit 1
+          fi
+      - name: Build and publish signed image
+        uses: blue-build/github-action@c295af864f2802fc6aea227507af43d35823db81 # v1.13
+        with:
+          recipe: ${{ inputs.recipe }}
+          cli_version: v0.9.42
+          cosign_private_key: ${{ secrets.SIGNING_SECRET }}
+          registry_token: ${{ github.token }}
+          pr_event_number: ${{ github.event.number }}
+          skip_checkout: true
+          maximize_build_space: true
+          push: true
