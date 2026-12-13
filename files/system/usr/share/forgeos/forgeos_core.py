@@ -13,7 +13,7 @@ import subprocess
 import sys
 from pathlib import Path
 
-VERSION = "0.3.0"
+VERSION = "0.4.1"
 FLATHUB_REPO = "https://dl.flathub.org/repo/flathub.flatpakrepo"
 BUNDLES = {
     "gaming": {
@@ -48,6 +48,8 @@ BUNDLES = {
     },
 }
 OPEN_ACTIONS = {
+    "settings": {"title": "System Settings", "argv": ("systemsettings",)},
+    "files": {"title": "File manager", "argv": ("dolphin",)},
     "gimp": {"title": "GIMP", "argv": ("gimp",)},
     "inkscape": {"title": "Inkscape", "argv": ("inkscape",)},
     "audacity": {"title": "Audacity", "argv": ("audacity",)},
@@ -160,6 +162,21 @@ def _os_name() -> str:
     return platform.system()
 
 
+def storage_status() -> dict:
+    """Report capacity only, without exposing home paths or mount names."""
+    result = {}
+    for label, location in (("System", "/"), ("Personal files", Path.home())):
+        try:
+            usage = shutil.disk_usage(location)
+            free_gib = usage.free / (1024 ** 3)
+            result[label] = f"{free_gib:.1f} GiB free of {usage.total / (1024 ** 3):.1f} GiB"
+            if free_gib < 10:
+                result[label] += " — low space; check before downloads or updates"
+        except OSError:
+            result[label] = "Unavailable"
+    return result
+
+
 def collect_status() -> dict:
     """A small local report: no user name, home paths, logs, network, or uploads."""
     return {
@@ -169,9 +186,16 @@ def collect_status() -> dict:
         "architecture": platform.machine(),
         "desktop": os.environ.get("XDG_CURRENT_DESKTOP", "Unknown"),
         "session": os.environ.get("XDG_SESSION_TYPE", "Unknown"),
+        "storage": storage_status(),
+        "android": {
+            "system_image": "Configured" if Path("/var/lib/waydroid/waydroid.cfg").is_file()
+                else "Setup required; open Set up Android",
+            "session_note": "Wayland session" if os.environ.get("XDG_SESSION_TYPE") == "wayland"
+                else "A Wayland desktop is normally required",
+        },
         "commands": {
             command: shutil.which(command) is not None
-            for command in ("steam", "flatpak", "ujust", "rpm-ostree", "distrobox", "konsole")
+            for command in ("steam", "flatpak", "ujust", "rpm-ostree", "distrobox", "konsole", "waydroid", "waydroid-launcher")
         },
     }
 

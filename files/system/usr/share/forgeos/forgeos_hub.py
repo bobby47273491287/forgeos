@@ -14,7 +14,7 @@ import shutil
 import sys
 
 try:
-    from PySide6.QtCore import QProcess, Qt, QTimer, QUrl
+    from PySide6.QtCore import QProcess, Qt, QTimer, QUrl, QSettings
     from PySide6.QtGui import QDesktopServices, QFont, QIcon
     from PySide6.QtWidgets import (
         QApplication, QFrame, QGridLayout, QHBoxLayout, QLabel, QMainWindow,
@@ -27,7 +27,7 @@ except ImportError:
         "python3-pyside6 package. CLI tools remain available through forgeos."
     )
 
-from forgeos_core import BUNDLES, plan_open
+from forgeos_core import BUNDLES, VERSION, plan_open
 
 
 CORE_PATH = Path(__file__).resolve().with_name("forgeos_core.py")
@@ -37,42 +37,17 @@ if not ICON_PATH.is_file():
 HELP_URL = "https://docs.bazzite.gg/"
 
 STYLESHEET = """
-QMainWindow, QScrollArea, QWidget#page { background: #101718; color: #e7efeb; }
-QWidget { font-family: 'Noto Sans', 'Segoe UI', sans-serif; font-size: 14px; }
-QLabel { color: #e7efeb; background: transparent; }
-QLabel#brand { font-size: 20px; font-weight: 700; }
-QLabel#eyebrow { color: #83d8bd; font-size: 12px; font-weight: 700; }
-QLabel#heroTitle { font-size: 34px; font-weight: 700; }
-QLabel#subtle { color: #acbcb7; }
-QLabel#cardTitle { font-size: 23px; font-weight: 700; }
-QLabel#sectionTitle { font-size: 21px; font-weight: 600; }
-QLabel#badge { color: #b8d8cb; background: #243933; padding: 6px 10px;
-    border-radius: 9px; font-size: 11px; font-weight: 600; }
-QLabel#number { color: #80d7ba; font-size: 12px; font-weight: 700; }
-QFrame#hero { background: #1c302c; border: 1px solid #37574b; border-radius: 18px; }
-QFrame#card, QFrame#maintenance { background: #182222; border: 1px solid #30403b;
-    border-radius: 14px; }
-QPushButton { background: #2b3b36; color: #e7efeb; border: 1px solid #41574d;
-    border-radius: 8px; padding: 11px 15px; font-weight: 600; min-height: 18px; }
-QPushButton:hover { background: #354d42; border-color: #81c9ad; }
-QPushButton:pressed { background: #20372e; }
-QPushButton:focus { border: 2px solid #abdcc7; padding: 10px 14px; }
-QPushButton:disabled { color: #879690; background: #24312b; border-color: #304038; }
-QPushButton#primary { background: #8ee0b9; color: #10271b; border-color: #8ee0b9; }
-QPushButton#primary:hover { background: #b1edcd; border-color: #b1edcd; }
-QPushButton#caution { color: #f4bf92; border-color: #775a43; background: #342b24; }
-QPushButton#caution:hover { background: #463629; border-color: #d3a579; }
-QPlainTextEdit { background: #0f1716; color: #b7cfbf; border: 1px solid #30473a;
-    border-radius: 9px; padding: 12px; font-family: 'Noto Sans Mono', monospace;
-    font-size: 12px; selection-background-color: #416d53; }
+QWidget { font-family: 'Noto Sans', 'Segoe UI', sans-serif; font-size: 13px; }
+QLabel#brand { font-size: 20px; font-weight: 600; }
+QLabel#heroTitle, QLabel#sectionTitle { font-size: 17px; font-weight: 600; }
+QLabel#cardTitle { font-size: 16px; font-weight: 600; }
+QLabel#eyebrow, QLabel#badge, QLabel#number { font-size: 12px; }
+QLabel#subtle { font-size: 13px; }
+QFrame#hero, QFrame#card, QFrame#maintenance { border: 1px solid palette(midlight); border-radius: 3px; }
+QPushButton { padding: 6px 10px; min-height: 18px; }
+QPlainTextEdit { font-family: 'Noto Sans Mono', monospace; font-size: 12px; }
 QScrollArea { border: none; }
-QScrollBar:vertical { background: #15201a; width: 12px; margin: 0; }
-QScrollBar::handle:vertical { background: #41594b; border-radius: 5px; min-height: 30px; }
-QScrollBar::add-line:vertical, QScrollBar::sub-line:vertical { height: 0; }
-QStatusBar { background: #18231d; color: #b5c7bc; padding: 4px 8px; }
-QMessageBox, QDialog { background: #182222; color: #e7efeb; }
-QCheckBox { color: #e7efeb; spacing: 12px; padding: 9px 0; }
-QCheckBox::indicator { width: 22px; height: 22px; }
+QCheckBox { spacing: 8px; padding: 5px 0; }
 """
 
 
@@ -89,7 +64,7 @@ class HubWindow(QMainWindow):
     def __init__(self) -> None:
         super().__init__()
         self.setWindowTitle("ForgeOS Hub")
-        self.resize(1100, 880)
+        self.resize(960, 820)
         self.setMinimumSize(560, 600)
         if ICON_PATH.is_file():
             self.setWindowIcon(QIcon(str(ICON_PATH)))
@@ -104,25 +79,26 @@ class HubWindow(QMainWindow):
         page.setObjectName("page")
         scroll.setWidget(page)
         layout = QVBoxLayout(page)
-        layout.setContentsMargins(30, 26, 30, 30)
-        layout.setSpacing(24)
+        layout.setContentsMargins(20, 18, 20, 20)
+        layout.setSpacing(16)
 
         header = QHBoxLayout()
-        header.addWidget(label("FORGE OS", "brand", False))
+        header.addWidget(label("ForgeOS Hub", "brand", False))
         header.addStretch()
-        header.addWidget(label("STUDIO ALPHA · 0.3", "badge", False))
+        header.addWidget(self.button("First steps", self.show_first_steps))
+        header.addWidget(label(f"{VERSION} alpha", "badge", False))
         layout.addLayout(header)
 
         hero = QFrame()
         hero.setObjectName("hero")
         hero_layout = QVBoxLayout(hero)
-        hero_layout.setContentsMargins(26, 25, 26, 25)
+        hero_layout.setContentsMargins(16, 14, 16, 14)
         hero_layout.setSpacing(13)
-        hero_layout.addWidget(label("FORGE STUDIO / YOUR PERSONAL WORKSPACE", "eyebrow"))
-        hero_layout.addWidget(label("Play. Make. Keep.", "heroTitle"))
+        hero_layout.addWidget(label("APPLICATIONS", "eyebrow"))
+        hero_layout.addWidget(label("Steam", "heroTitle"))
         hero_layout.addWidget(label(
-            "Play a little. Make something. Keep it safe. Add the tools you want "
-            "and keep your system simple.", "subtle"))
+            "Open Steam or use its controller interface. Install optional apps below."
+            "", "subtle"))
         play_actions = QHBoxLayout()
         play_actions.setSpacing(10)
         self.steam_button = self.button("Open &Steam", lambda: self.open_app("steam"), "primary")
@@ -138,8 +114,8 @@ class HubWindow(QMainWindow):
         installed = QFrame()
         installed.setObjectName("maintenance")
         installed_layout = QVBoxLayout(installed)
-        installed_layout.setContentsMargins(24, 22, 24, 22)
-        installed_layout.addWidget(label("Ready when you are", "sectionTitle"))
+        installed_layout.setContentsMargins(16, 14, 16, 14)
+        installed_layout.addWidget(label("Installed applications", "sectionTitle"))
         installed_layout.addWidget(label("Included creative and utility apps. Open them without an extra download.", "subtle"))
         installed_grid = QGridLayout()
         for i, (key, title) in enumerate((("gimp", "GIMP · Photos"), ("inkscape", "Inkscape · Vectors"),
@@ -151,7 +127,7 @@ class HubWindow(QMainWindow):
 
         section_header = QVBoxLayout()
         section_header.setSpacing(6)
-        section_header.addWidget(label("Make it yours", "sectionTitle"))
+        section_header.addWidget(label("Optional applications", "sectionTitle"))
         section_header.addWidget(label(
             "These optional apps install from Flathub for your user. A terminal shows "
             "download sizes and asks you to confirm.", "subtle"))
@@ -159,9 +135,9 @@ class HubWindow(QMainWindow):
         self.card_grid = QGridLayout()
         self.card_grid.setSpacing(16)
         for index, (key, heading, note) in enumerate((
-            ("gaming", "Play", "More libraries. More ways to play."),
-            ("create", "Create", "From the first sketch to the final cut."),
-            ("protect", "Protect", "Give your personal files a second home."),
+            ("gaming", "Gaming", "Game launchers and compatibility tools."),
+            ("create", "Creative tools", "Recording, video editing, painting, and 3D."),
+            ("protect", "Backups", "File backups and restore instructions."),
         ), start=1):
             self.cards.append(self.create_card(key, heading, note, index))
         self.reflow_cards(3)
@@ -175,8 +151,8 @@ class HubWindow(QMainWindow):
         android = QFrame()
         android.setObjectName("maintenance")
         android_layout = QVBoxLayout(android)
-        android_layout.setContentsMargins(24, 24, 24, 24)
-        android_layout.addWidget(label("Android, alongside your desktop", "sectionTitle"))
+        android_layout.setContentsMargins(16, 14, 16, 14)
+        android_layout.addWidget(label("Android applications", "sectionTitle"))
         android_layout.addWidget(label("Waydroid runs Android in a container. Initialize it with Bazzite's setup menu first. Android images download separately; app compatibility varies.", "subtle"))
         android_buttons = QHBoxLayout()
         android_buttons.addWidget(self.button("Set up Android", lambda: self.start_terminal(["android-setup"], "Waydroid setup requested. Choose initialization and optional components in the upstream menu.")))
@@ -187,9 +163,9 @@ class HubWindow(QMainWindow):
         maintenance = QFrame()
         maintenance.setObjectName("maintenance")
         maintenance_layout = QVBoxLayout(maintenance)
-        maintenance_layout.setContentsMargins(24, 24, 24, 24)
+        maintenance_layout.setContentsMargins(16, 14, 16, 14)
         maintenance_layout.setSpacing(12)
-        maintenance_layout.addWidget(label("Look after your system", "sectionTitle"))
+        maintenance_layout.addWidget(label("System maintenance", "sectionTitle"))
         maintenance_layout.addWidget(label(
             "Updates use the tools provided by your base image. Rollback changes the "
             "operating system deployment; personal file backups are separate.", "subtle"))
@@ -198,12 +174,14 @@ class HubWindow(QMainWindow):
         actions.addWidget(self.button("&Rollback…", self.rollback_system, "caution"))
         actions.addWidget(self.button("&Backup guide", self.open_guide))
         actions.addWidget(self.button("&Help", self.open_help))
+        maintenance_layout.addWidget(self.button("Desktop settings", lambda: self.open_app("settings")))
         maintenance_layout.addLayout(actions)
         layout.addWidget(maintenance)
 
         status_header = QHBoxLayout()
-        status_header.addWidget(label("System at a glance", "sectionTitle"))
+        status_header.addWidget(label("System information", "sectionTitle"))
         status_header.addStretch()
+        status_header.addWidget(self.button("Copy report", self.copy_report))
         self.refresh_button = self.button("&Refresh", self.refresh_status)
         status_header.addWidget(self.refresh_button)
         layout.addLayout(status_header)
@@ -218,8 +196,37 @@ class HubWindow(QMainWindow):
             "ForgeOS is an independent community image. Built on Fedora, Universal Blue, "
             "and Bazzite; not an official release of those projects.", "subtle"))
         layout.addStretch()
-        self.statusBar().showMessage("Ready · Nothing installs until you choose it")
+        self.statusBar().showMessage("Ready · App collections may download automatically on first login")
         QTimer.singleShot(0, self.refresh_status)
+
+    def copy_report(self) -> None:
+        QApplication.clipboard().setText(self.output.toPlainText())
+        self.statusBar().showMessage("Report copied locally; nothing uploaded")
+
+    def show_first_steps(self) -> None:
+        dialog = QDialog(self)
+        dialog.setWindowTitle("First steps")
+        dialog.resize(520, 400)
+        layout = QVBoxLayout(dialog)
+        layout.addWidget(label("Set up your desktop", "sectionTitle"))
+        layout.addWidget(label("Check these after installation. Your choices are saved on this computer; ticking a box does not run an action."))
+        settings = QSettings("ForgeOS", "Hub")
+        for key, text in (
+            ("display", "Check display scaling, sound and keyboard in Desktop settings"),
+            ("downloads", "Connect to the internet and let first-login app downloads finish"),
+            ("steam", "Sign in to Steam and test a game"),
+            ("backup", "Choose a backup destination and test restoring a file"),
+            ("android", "If needed, initialize Android from Set up Android"),
+        ):
+            check = QCheckBox(text)
+            check.setChecked(settings.value("setup/" + key, False, type=bool))
+            check.toggled.connect(lambda value, k=key: settings.setValue("setup/" + k, value))
+            layout.addWidget(check)
+        layout.addWidget(label("No shared login: use the account and password you created in the installer. OS rollback does not restore personal files.", "subtle"))
+        buttons = QDialogButtonBox(QDialogButtonBox.StandardButton.Close)
+        buttons.rejected.connect(dialog.reject)
+        layout.addWidget(buttons)
+        dialog.exec()
 
     def button(self, text: str, callback, style: str | None = None) -> QPushButton:
         widget = QPushButton(text)
@@ -235,9 +242,9 @@ class HubWindow(QMainWindow):
         card = QFrame()
         card.setObjectName("card")
         box = QVBoxLayout(card)
-        box.setContentsMargins(23, 22, 23, 22)
+        box.setContentsMargins(14, 14, 14, 14)
         box.setSpacing(10)
-        box.addWidget(label("YOUR TOOLKIT", "number"))
+
         box.addWidget(label(heading, "cardTitle"))
         box.addWidget(label(note, "subtle"))
         box.addWidget(label(" · ".join(name for name, _app_id in bundle["apps"])))
@@ -258,7 +265,7 @@ class HubWindow(QMainWindow):
     def resizeEvent(self, event) -> None:
         super().resizeEvent(event)
         if hasattr(self, "card_grid"):
-            self.reflow_cards(1 if self.width() < 800 else (2 if self.width() < 1080 else 3))
+            self.reflow_cards(1 if self.width() < 850 else 3)
 
     def reflow_cards(self, columns: int) -> None:
         if columns == self.columns:
@@ -305,7 +312,7 @@ class HubWindow(QMainWindow):
         dialog.setWindowTitle(f"Choose {BUNDLES[key]['title'].lower()} apps")
         dialog.setMinimumWidth(430)
         layout = QVBoxLayout(dialog)
-        layout.setContentsMargins(24, 24, 24, 24)
+        layout.setContentsMargins(16, 14, 16, 14)
         layout.addWidget(label("Install only what you want", "sectionTitle"))
         layout.addWidget(label("Flatpak will show download sizes and confirm the installation in a terminal.", "subtle"))
         choices = []
@@ -364,7 +371,7 @@ class HubWindow(QMainWindow):
         command = plan_open(action)[0]
         program = shutil.which(command[0])
         if not program:
-            self.show_error(f"{command[0]} was not found. Steam is provided by the Bazzite base image.")
+            self.show_error(f"{command[0]} was not found. Check that this application is installed, then try again.")
             return
         started, _pid = QProcess.startDetached(program, command[1:])
         if started:
@@ -396,7 +403,12 @@ class HubWindow(QMainWindow):
         process.finished.connect(lambda code, _status: self.finish_job(key, code))
         process.errorOccurred.connect(lambda error: self.job_error(key, error))
         self.jobs[key] = process
+        timer = QTimer(process)
+        timer.setSingleShot(True)
+        timer.timeout.connect(lambda: self.job_timeout(key))
+        process.finished.connect(timer.stop)
         process.start(program, args)
+        timer.start(15000)
         self.statusBar().showMessage("Reading system status…" if key == "status" else "Opening app…")
 
     def read_job_output(self, key: str) -> None:
@@ -419,7 +431,7 @@ class HubWindow(QMainWindow):
             if exit_code == 0:
                 self.launch_app("backup")
             else:
-                self.show_error("Pika Backup is not available. Choose 'Install protect tools', finish the "
+                self.show_error("Pika Backup is not available. Choose 'Choose backups apps', finish the "
                                 "installation in the terminal, then open Pika Backup again.")
             return
         if exit_code != 0:
@@ -436,6 +448,18 @@ class HubWindow(QMainWindow):
             self.statusBar().showMessage("App command finished")
             if result:
                 self.output.appendPlainText("\n" + result)
+
+    def job_timeout(self, key: str) -> None:
+        process = self.jobs.pop(key, None)
+        if process is None:
+            return
+        process.blockSignals(True)
+        process.kill()
+        process.waitForFinished(1000)
+        process.deleteLater()
+        if key == "status":
+            self.refresh_button.setEnabled(True)
+        self.show_error("The local check took too long and was stopped. You can retry; no installation or update was interrupted.")
 
     def job_error(self, key: str, error: QProcess.ProcessError) -> None:
         if error != QProcess.ProcessError.FailedToStart:

@@ -1,6 +1,6 @@
 [Plymouth Theme]
 Name=ForgeOS
-Description=ForgeOS Studio startup
+Description=ForgeOS startup
 ModuleName=two-step
 [two-step]
 ImageDir=/usr/share/plymouth/themes/forgeos

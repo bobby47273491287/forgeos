@@ -137,6 +137,18 @@ class CommandsTest(unittest.TestCase):
             self.assertNotIn("home", report)
             run.assert_not_called()
 
+    def test_storage_report_warns_on_low_space_without_paths(self):
+        usage = type("Usage", (), {"free": 2 * 1024 ** 3, "total": 64 * 1024 ** 3})()
+        with patch.object(core.shutil, "disk_usage", return_value=usage):
+            report = core.storage_status()
+        self.assertIn("low space", report["System"])
+        self.assertIn("2.0 GiB", report["Personal files"])
+        self.assertNotIn(str(core.Path.home()), json.dumps(report))
+
+    def test_unavailable_storage_does_not_break_status(self):
+        with patch.object(core.shutil, "disk_usage", side_effect=PermissionError):
+            self.assertEqual(core.storage_status()["System"], "Unavailable")
+
     def test_cli_invalid_bundle_is_rejected(self):
         with contextlib.redirect_stderr(io.StringIO()):
             with self.assertRaises(SystemExit) as error:

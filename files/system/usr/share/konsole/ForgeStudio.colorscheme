@@ -2,21 +2,21 @@
 Description=Forge Studio
 Opacity=1
 [Background]
-Color=16,23,24
+Color=36,40,45
 [Foreground]
 Color=240,245,241
 [Color0]
-Color=16,23,24
+Color=36,40,45
 [Color0Intense]
-Color=16,23,24
+Color=36,40,45
 [Color1]
 Color=255,134,145
 [Color1Intense]
 Color=255,134,145
 [Color2]
-Color=161,243,201
+Color=139,166,194
 [Color2Intense]
-Color=161,243,201
+Color=139,166,194
 [Color3]
 Color=240,198,120
 [Color3Intense]

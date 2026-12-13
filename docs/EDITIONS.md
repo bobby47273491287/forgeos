@@ -7,7 +7,7 @@ All editions are source alphas, not validated installers. They target AMD/Intel 
 | KDE | `recipe.yml` | Bazzite KDE, ForgeOS Hub, custom wallpaper, optional Studio theme |
 | GNOME | `gnome.yml` | Bazzite GNOME plus the same Hub, app packs, and Android setup; Konsole is included for interactive tasks |
 | Hyprland experimental | `hyprland.yml` | Bazzite KDE fallback plus an additional Hyprland login session, Waybar, Wofi, and Mako |
-| Forge Studio | Included in KDE | Original macOS-inspired top bar and centered dock using KDE, not Apple's macOS |
+| Forge Studio | Included in KDE | KDE appearance with a single bottom panel, standard window controls and muted colors |
 
 ## Forge Studio
 

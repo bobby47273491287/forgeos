@@ -21,15 +21,15 @@ def update(path, values):
 if Path('/usr/bin/plasmashell').exists():
     update('/etc/xdg/kdeglobals', {
         'KDE': {'LookAndFeelPackage': 'org.forgeos.studio'},
-        'General': {'ColorScheme': 'ForgeStudio', 'AccentColor': '161,243,201'},
+        'General': {'ColorScheme': 'ForgeStudio', 'AccentColor': '139,166,194'},
         'Icons': {'Theme': 'forge-studio'},
     })
     update('/etc/xdg/plasmarc', {'Theme': {'name': 'forge-studio'}})
     update('/etc/xdg/ksplashrc', {'KSplash': {'Theme': 'org.forgeos.studio', 'Engine': 'KSplashQML'}})
     update('/etc/xdg/konsolerc', {'Desktop Entry': {'DefaultProfile': 'ForgeOS.profile'}})
     update('/etc/xdg/kcm-about-distrorc', {'General': {
-        'Name': 'ForgeOS Studio', 'LogoPath': '/usr/share/icons/hicolor/scalable/apps/forgeos.svg',
-        'Website': 'https://github.com/bobby47273491287/forgeos', 'Variant': 'Studio Alpha 0.3'}})
+        'Name': 'ForgeOS', 'LogoPath': '/usr/share/icons/hicolor/scalable/apps/forgeos.svg',
+        'Website': 'https://github.com/bobby47273491287/forgeos', 'Variant': 'Alpha 0.4'}})
     update('/etc/xdg/kscreenlockerrc', {'Greeter': {'WallpaperPlugin': 'org.kde.image'},
         'Greeter][Wallpaper][org.kde.image][General': {'Image': 'file:///usr/share/wallpapers/ForgeOS/contents/images/3840x2160.jpg'}})
 
@@ -58,9 +58,18 @@ image = QImage(640, 140, QImage.Format.Format_ARGB32_Premultiplied)
 image.fill(QColor(0, 0, 0, 0))
 painter = QPainter(image)
 painter.setRenderHint(QPainter.RenderHint.TextAntialiasing)
-painter.setPen(QColor('#a1f3c9'))
-painter.setFont(QFont('Noto Sans', 52, QFont.Weight.DemiBold))
-painter.drawText(image.rect(), 0x84, 'forgeOS')
+painter.setPen(QColor('#8ba6c2'))
+painter.setFont(QFont('Noto Sans', 32, QFont.Weight.Normal))
+painter.drawText(image.rect(), 0x84, 'ForgeOS')
 painter.end()
 assert image.save(str(theme / 'watermark.png'))
 update('/etc/plymouth/plymouthd.conf', {'Daemon': {'Theme': 'forgeos'}})
+
+# Render the bundled vector wallpaper; no external artwork or network needed.
+from PySide6.QtSvg import QSvgRenderer
+wallpaper = QImage(3840, 2160, QImage.Format.Format_RGB32)
+wallpaper.fill(QColor('#24282d'))
+brush = QPainter(wallpaper)
+QSvgRenderer('/usr/share/wallpapers/ForgeOS/contents/images/forgeos.svg').render(brush)
+brush.end()
+assert wallpaper.save('/usr/share/wallpapers/ForgeOS/contents/images/3840x2160.jpg', 'JPEG', 95)

@@ -38,3 +38,15 @@ class WebsiteTest(unittest.TestCase):
         source = (DOCS / 'index.html').read_text(encoding='utf-8')
         self.assertIn('No public installer download yet.', source)
         self.assertNotIn('href="forgeos.iso"', source)
+
+    def test_pages_use_local_assets_compatible_with_strict_csp(self):
+        for source in DOCS.glob('*.html'):
+            text = source.read_text(encoding='utf-8')
+            self.assertIn('Content-Security-Policy', text, source.name)
+            self.assertNotIn('<style', text, source.name)
+            self.assertNotIn(' style=', text, source.name)
+            self.assertNotIn('<script>', text, source.name)
+            page = Page(); page.feed(text)
+            for link in page.links:
+                if link.endswith(('.js', '.css', '.png', '.svg')):
+                    self.assertFalse(urlsplit(link).netloc, link)

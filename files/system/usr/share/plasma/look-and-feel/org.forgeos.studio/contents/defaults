@@ -11,8 +11,8 @@ Image=ForgeOS
 [kwinrc][org.kde.kdecoration2]
 library=org.kde.breeze
 theme=Breeze
-ButtonsOnLeft=XIA
-ButtonsOnRight=
+ButtonsOnLeft=
+ButtonsOnRight=IAX
 
 [ksplashrc][KSplash]
 Theme=org.forgeos.studio

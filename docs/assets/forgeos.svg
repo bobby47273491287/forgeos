@@ -1,7 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
-  <title>ForgeOS</title>
-  <rect x="4" y="4" width="120" height="120" rx="29" fill="#172a22"/>
-  <path d="M37 96V32h57v15H54v12h32v15H54v22Z" fill="#94e1b8"/>
-  <path d="m83 79 18 9-18 9-18-9Z" fill="#edae73"/>
-  <path d="m83 79 18 9v6l-18 9-18-9v-6Z" fill="none" stroke="#edae73" stroke-width="3" stroke-linejoin="round"/>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect x="4" y="4" width="56" height="56" rx="4" fill="#354d65"/><path d="M20 16h28v7H28v9h16v7H28v13h-8z" fill="#e0e3e7"/></svg>

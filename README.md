@@ -1,4 +1,4 @@
-# ForgeOS Studio 0.3 alpha
+# ForgeOS 0.4.1 alpha
 
 **Account setup corrected:** the original KDE ISO inherited a
 Fedora profile that hid user account creation. Do not reinstall from that ISO.
@@ -7,7 +7,7 @@ or password. See [installation guidance](docs/install.html).
 
 A Fedora-based gaming desktop with creator tools, straightforward backup setup, and a small control hub. **ForgeOS is a working name.** This first edition targets x86-64 desktops and laptops with AMD or Intel graphics and uses KDE Plasma through Bazzite.
 
-**Status: local KDE alpha ISO built; installer startup smoke test passed. Full installation and hardware validation remain outstanding.** This repository contains the build recipe, application source, validation tools, and CI workflows. The source ZIP is not an installer; the ISO is a separate artifact. See [build results](docs/BUILD-RESULTS.md) for its checksum and test limits. An image-signing public key is included; the private key stays in the local Linux builder. See [STATUS.md](STATUS.md) for verified results and remaining milestones.
+**Status: local KDE 0.4.1 alpha ISO built; its boot test is pending. Full installation and hardware validation remain outstanding.** This repository contains the build recipe, application source, validation tools, and CI workflows. The source ZIP is not an installer; the ISO is a separate artifact. See [current release notes](docs/RELEASE-0.4.1.md) for its checksum and test limits. An image-signing public key is included; the private key stays in the local Linux builder. See [STATUS.md](STATUS.md) for verified results and remaining milestones.
 
 ## Begin in three steps
 
@@ -15,30 +15,34 @@ A Fedora-based gaming desktop with creator tools, straightforward backup setup, 
 2. Follow [BUILD.md](docs/BUILD.md) to build locally on Linux or publish your image using GitHub Actions.
 3. Build an ISO and follow [TESTING.md](docs/TESTING.md) in a virtual machine before installing on your computer.
 
-## New in Studio 0.3
+## Changes in 0.4.1
 
-Forge Studio is the default KDE appearance for new accounts: charcoal and mint
-colors, original icons, a top workspace bar, a centered dock, and matching boot,
-splash, login, lock-screen, and terminal styling. GIMP, Inkscape, Audacity, VLC,
-Kate, and Filelight are included in the system image and launch from the Hub.
-See [Studio details and verification](docs/STUDIO.md).
+- A saved First steps checklist for desktop setup, app downloads and backups.
+- Local free-space and Android setup information, plus a Copy report button.
+- A Desktop settings shortcut and clearer missing-application messages.
+- Read-only Hub checks stop after 15 seconds instead of remaining stuck.
+- Corrected version and theme descriptions.
 
-The built image passed 14 bootc integrity checks with no warnings (one skipped).
-GitHub and Cloudflare publication remain pending.
+See [0.4.1 build notes](docs/RELEASE-0.4.1.md).
 
-## Earlier additions in 0.2
+## Changes in 0.4
 
-- Select individual apps within a collection instead of installing every app.
-- Choose KDE, GNOME, or an experimental Hyprland recipe. Forge Studio is now the default theme on KDE; this is Linux, not macOS. See [desktop editions](docs/EDITIONS.md).
-- Add Lutris and Bottles alongside Heroic and ProtonUp-Qt, and initialize Waydroid using the Hub's guided Android setup. See [gaming and Android](docs/GAMING-ANDROID.md).
-- Read the backup and recovery guide offline from the Hub.
-- Choose the original Mint Orbit wallpaper from KDE wallpaper settings.
-- Explore the responsive website in `docs/index.html`, with keyboard-accessible feature tabs and hardware guidance.
-- Publish the website with the included GitHub Pages workflow. In repository Settings → Pages, select GitHub Actions. Private-repository Pages requires an eligible GitHub plan; public repositories support Pages on GitHub Free.
+The KDE default now uses a single bottom panel, standard window controls,
+muted blue accents and a plain charcoal wallpaper. The Hub follows the system
+palette and uses compact controls. The website has a simpler layout and an
+actual application capture from the Linux image.
 
-The source checks and 24 automated tests pass locally. The Qt Hub was rendered and inspected at wide and narrow sizes on Windows; this does not validate Linux graphics or OS actions. The website was checked in a browser at desktop and phone widths. It is prepared for GitHub Pages but deployment is not yet verified.
+GIMP, Inkscape, Audacity, VLC, Kate and Filelight remain included in the image.
+Steam and Waydroid come from Bazzite. Games, Android images, compatibility
+runners and the Flatpak collections download separately.
 
-A dedicated Ubuntu 24.04 WSL2 workspace named ForgeOS-Builder now provides Podman and BlueBuild 0.9.42. The KDE ISO has been built and reached the installer menu in a VM startup test. Full installation and hardware validation remain incomplete.
+The 0.4 image passed 14 bootc integrity checks (one skipped, no warnings).
+27 source tests pass. Full installed-desktop and hardware validation remain
+outstanding. See [release notes](docs/RELEASE-0.4.md).
+
+Website: https://forgeos-studio.pages.dev/
+
+GitHub Pages: https://bobby47273491287.github.io/forgeos/
 
 ## What you get
 
@@ -81,4 +85,4 @@ Original ForgeOS source is provided under the MIT license in `LICENSE`. Fedora, 
 
 ## Default image applications
 
-All three desktop recipes now include automatic per-user installation of Heroic, ProtonUp-Qt, Lutris, Bottles, OBS Studio, Kdenlive, Krita, Blender, and Pika Backup. These Flatpaks download on login and are not an offline ISO payload. Steam and Waydroid commands are checked during image construction; Android setup and launch menu entries are included. Android images and Proton runners download separately. This is source configuration, pending an actual image build and boot test.
+All three desktop recipes now include automatic per-user installation of Heroic, ProtonUp-Qt, Lutris, Bottles, OBS Studio, Kdenlive, Krita, Blender, and Pika Backup. These Flatpaks download on login and are not an offline ISO payload. Steam and Waydroid commands are checked during image construction; Android setup and launch menu entries are included. Android images and Proton runners download separately. The KDE image is built; first-login downloads and Android app compatibility still need end-to-end testing.

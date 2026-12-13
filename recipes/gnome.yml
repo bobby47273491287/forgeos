@@ -24,7 +24,7 @@ modules:
 - type: os-release
   properties:
     NAME: ForgeOS
-    PRETTY_NAME: ForgeOS 0.3 GNOME (Bazzite-based)
+    PRETTY_NAME: ForgeOS 0.4 GNOME (Bazzite-based)
 - type: default-flatpaks@v2
   configurations:
   - scope: user

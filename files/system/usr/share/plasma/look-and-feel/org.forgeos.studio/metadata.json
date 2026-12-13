@@ -1,1 +1,15 @@
-{"KPackageStructure": "Plasma/LookAndFeel", "KPlugin": {"Id": "org.forgeos.studio", "Name": "Forge Studio", "Description": "The ForgeOS desktop: mint accents, a workspace bar and centered app dock", "Version": "0.3.0", "License": "MIT", "Authors": [{"Name": "ForgeOS contributors"}]}}
+{
+  "KPackageStructure": "Plasma/LookAndFeel",
+  "KPlugin": {
+    "Id": "org.forgeos.studio",
+    "Name": "Forge Studio",
+    "Description": "Muted colors and a simple KDE desktop",
+    "Version": "0.4.1",
+    "License": "MIT",
+    "Authors": [
+      {
+        "Name": "ForgeOS contributors"
+      }
+    ]
+  }
+}

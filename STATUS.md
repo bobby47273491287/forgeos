@@ -1,5 +1,36 @@
 # ForgeOS development log
 
+## 13 December 2026 — website privacy and security
+
+- Added an optional notice preference cookie, with a no-storage choice and removal control.
+- Added a descriptive privacy notice; project email is awaiting the maintainer.
+- Added a restrictive CSP, framing protection, HTTPS and browser-permission headers.
+- Removed inline website styles to support the CSP. Cookie controls passed browser checks.
+- Cloudflare receives HTTP headers; GitHub Pages receives the HTML policy subset.
+- These measures are not a legal-compliance certification.
+
+## 13 December 2026 — 0.4.1 usability and reliability
+
+- Added saved setup guidance, desktop settings access and copyable local reports.
+- Added storage capacity and Android setup information.
+- Added timeout recovery for read-only Hub checks and corrected app errors.
+- Passed 27 source tests, Qt interaction checks and 14 bootc checks (one skipped).
+- Image and ISO built; payload selection verified. New ISO boot testing is pending. See [build notes](docs/RELEASE-0.4.1.md).
+
+
+## 13 December 2026 — 0.4 appearance
+
+- Built a KDE image with a single bottom panel, neutral colors, muted blue
+  accents, standard window controls and a plain wallpaper.
+- Simplified the native Hub and the website; the website uses an actual
+  application capture rather than an illustrated desktop.
+- Passed 24 source tests and 14 bootc integrity checks (one skipped).
+- Existing websites are live on Cloudflare Pages and GitHub Pages.
+- ISO packaging and publication of the new design are being completed.
+- Full installed-desktop, Android, first-login downloads and hardware tests
+  remain outstanding. See [0.4 release notes](docs/RELEASE-0.4.md).
+
+
 ## 9 December 2026 — Studio 0.3
 
 - Built the KDE Studio image and ISO with original mint/charcoal styling,
