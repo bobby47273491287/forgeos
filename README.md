@@ -7,7 +7,7 @@ or password. See [installation guidance](docs/install.html).
 
 A Fedora-based gaming desktop with creator tools, straightforward backup setup, and a small control hub. **ForgeOS is a working name.** This first edition targets x86-64 desktops and laptops with AMD or Intel graphics and uses KDE Plasma through Bazzite.
 
-**Status: local KDE 0.4.1 alpha ISO built; its boot test is pending. Full installation and hardware validation remain outstanding.** This repository contains the build recipe, application source, validation tools, and CI workflows. The source ZIP is not an installer; the ISO is a separate artifact. See [current release notes](docs/RELEASE-0.4.1.md) for its checksum and test limits. An image-signing public key is included; the private key stays in the local Linux builder. See [STATUS.md](STATUS.md) for verified results and remaining milestones.
+**The latest installer is [0.4.1 revision 2](docs/RELEASE-0.4.1-r2.md). Full installation and hardware validation remain outstanding.** This repository contains the build recipe, application source, validation tools, and CI workflows. The source ZIP is not an installer; the ISO is a separate artifact. See [current release notes](docs/RELEASE-0.4.1-r2.md) for its checksum and test limits. An image-signing public key is included; the previous builder disk is missing and the private key is unavailable. See [STATUS.md](STATUS.md) for verified results and remaining milestones.
 
 ## Begin in three steps
 

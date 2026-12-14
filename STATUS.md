@@ -1,5 +1,10 @@
 # ForgeOS development log
 
+## 14 December 2026 — installer revision 2
+
+Added basic graphics and startup messages to the main boot menu. The installed OS remains at 0.4.1. See the [revision notes](docs/RELEASE-0.4.1-r2.md) for verification and recovery instructions.
+
+
 ## 13 December 2026 — website privacy and security
 
 - Added an optional notice preference cookie, with a no-storage choice and removal control.

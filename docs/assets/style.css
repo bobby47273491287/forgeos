@@ -4,3 +4,5 @@
 .guide-page{max-width:840px;margin:auto;padding:32px 24px}.guide-page h2{margin-top:32px}.guide-page aside{border-left:3px solid #8b734b;padding:16px;background:#f2efe9}.privacy-links{padding-block:20px;font-size:14px}.privacy-links button,.cookie-notice button{font:inherit;color:#20252b;background:#fff;border:1px solid #697580;border-radius:3px;padding:8px 12px;cursor:pointer}.cookie-notice{position:fixed;bottom:16px;left:16px;right:16px;max-width:700px;margin:auto;padding:20px;background:#fff;color:#20252b;border:1px solid #697580;box-shadow:0 3px 16px #0002;z-index:10;max-height:65vh;overflow:auto}.cookie-notice[hidden]{display:none}.cookie-notice h2{font-size:19px}.cookie-actions{display:flex;gap:12px;flex-wrap:wrap}.cookie-status{font-size:13px;margin-top:12px}.privacy-page{max-width:800px;padding-block:36px}.privacy-page h2{margin-top:30px}
 
 section.cookie-notice{padding:20px;border:1px solid #697580}
+
+#verify code{overflow-wrap:anywhere;white-space:pre-wrap}.cookie-notice{font-size:14px}section.cookie-notice{padding:16px 20px}.cookie-notice h2{margin-bottom:6px}.cookie-status:empty{display:none}
