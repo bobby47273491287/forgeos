@@ -4,7 +4,8 @@ set -euo pipefail
 script_dir=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)
 QT_QPA_PLATFORM=offscreen python3 "$script_dir/studio-theme.py"
 
-chmod 0755 /usr/bin/forgeos /usr/bin/forgeos-hub
+python3 "$script_dir/identity.py"
+chmod 0755 /usr/bin/forgeos-welcome /usr/bin/forgeos /usr/bin/forgeos-hub
 python3 -m compileall -q /usr/share/forgeos
 python3 -c 'from PySide6 import QtCore, QtGui, QtWidgets'
 test -x /usr/bin/flatpak

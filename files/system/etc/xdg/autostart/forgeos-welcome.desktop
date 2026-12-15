@@ -1,0 +1,5 @@
+[Desktop Entry]
+Name=ForgeOS Welcome
+Type=Application
+Exec=/usr/bin/forgeos-welcome
+OnlyShowIn=KDE;

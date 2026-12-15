@@ -5,7 +5,7 @@ panel.height = 42;
 panel.addWidget('org.kde.plasma.kickoff');
 var tasks = panel.addWidget('org.kde.plasma.icontasks');
 tasks.currentConfigGroup = ['General'];
-tasks.writeConfig('launchers', ['applications:org.kde.dolphin.desktop', 'applications:org.kde.konsole.desktop', 'applications:steam.desktop', 'applications:forgeos-hub.desktop']);
+tasks.writeConfig('launchers', ['applications:org.kde.dolphin.desktop', 'applications:org.kde.krita.desktop', 'applications:org.kde.konsole.desktop', 'applications:steam.desktop', 'applications:forgeos-hub.desktop']);
 panel.addWidget('org.kde.plasma.systemtray');
 panel.addWidget('org.kde.plasma.digitalclock');
 var screens = desktops();

@@ -23,20 +23,20 @@ class CommandsTest(unittest.TestCase):
             run.assert_not_called()
 
     def test_selected_apps_exclude_unselected_apps(self):
-        plan = core.plan_install("create", ["org.kde.krita"])
-        self.assertEqual(plan[-1], ["flatpak", "install", "--user", "flathub", "org.kde.krita"])
+        plan = core.plan_install("create", ["org.kde.kdenlive"])
+        self.assertEqual(plan[-1], ["flatpak", "install", "--user", "flathub", "org.kde.kdenlive"])
 
     def test_selection_rejects_cross_bundle_and_empty_input(self):
-        for selection in ([], ["org.kde.krita", "--system"], ["org.gnome.World.PikaBackup"]):
+        for selection in ([], ["org.kde.kdenlive", "--system"], ["org.gnome.World.PikaBackup"]):
             with self.assertRaises(core.ActionError):
                 core.plan_install("create", selection)
 
     def test_selection_deduplicates(self):
-        self.assertEqual(core.plan_install("create", ["org.kde.krita", "org.kde.krita"])[-1].count("org.kde.krita"), 1)
+        self.assertEqual(core.plan_install("create", ["org.kde.kdenlive", "org.kde.kdenlive"])[-1].count("org.kde.kdenlive"), 1)
 
     def test_selective_cli_preview_does_not_execute(self):
         with patch.object(core.subprocess, "run") as run, contextlib.redirect_stdout(io.StringIO()) as out:
-            self.assertEqual(core.main(["install", "create", "--apps", "org.kde.krita", "--dry-run"]), 0)
+            self.assertEqual(core.main(["install", "create", "--apps", "org.kde.kdenlive", "--dry-run"]), 0)
             self.assertNotIn("org.blender.Blender", out.getvalue())
             run.assert_not_called()
 

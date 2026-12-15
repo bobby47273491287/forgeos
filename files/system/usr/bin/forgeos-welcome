@@ -1,0 +1,6 @@
+#!/bin/sh
+set -eu
+state="${XDG_STATE_HOME:-$HOME/.local/state}/forgeos"
+mkdir -p "$state"
+mkdir "$state/welcomed" 2>/dev/null || exit 0
+exec /usr/bin/forgeos-hub

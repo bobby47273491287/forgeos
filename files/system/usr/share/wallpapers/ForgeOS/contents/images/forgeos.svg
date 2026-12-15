@@ -1,1 +1,13 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="3840" height="2160" viewBox="0 0 3840 2160"><rect width="3840" height="2160" fill="#24282d"/><path d="M0 1700 L3840 1000 L3840 2160 L0 2160Z" fill="#292e34"/><path d="M0 1840 L3840 1140" fill="none" stroke="#39434e" stroke-width="2"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="3840" height="2160" viewBox="0 0 1920 1080">
+<title>ForgeOS — Evening range</title>
+<defs>
+<linearGradient id="sky" x2="0" y2="1"><stop stop-color="#101b2b"/><stop offset=".54" stop-color="#49677d"/><stop offset=".78" stop-color="#d19478"/><stop offset="1" stop-color="#282739"/></linearGradient>
+<linearGradient id="shade" x2=".3" y2="1"><stop stop-color="#203449"/><stop offset="1" stop-color="#101925"/></linearGradient>
+</defs>
+<rect width="1920" height="1080" fill="url(#sky)"/>
+<circle cx="1410" cy="558" r="97" fill="#ffdfa9"/>
+<path fill="#62647a" d="M0 703L448 644 644 670 885 570 920 579 980 550 1085 614 1117 608 1214 653 1392 615 1450 620 1685 515 1920 584V1080H0Z"/>
+<path fill="#36485e" d="M0 426L163 499 246 481 403 548 441 539 589 628 624 622 762 683 875 669 995 686 1102 734 1437 676 1697 620 1920 570V1080H0Z"/>
+<path fill="url(#shade)" d="M0 538L166 569 301 651 407 660 717 806 900 792 989 803 1190 762 1388 707 1516 667 1553 667 1680 579 1752 566 1920 451V1080H0Z"/>
+<path fill="#101925" d="M0 702L195 731 226 746 320 750 545 814 841 850 961 883 1179 895 1307 921 1572 889 1920 784V1080H0Z"/>
+</svg>

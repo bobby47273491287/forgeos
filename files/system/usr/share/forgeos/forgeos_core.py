@@ -13,7 +13,7 @@ import subprocess
 import sys
 from pathlib import Path
 
-VERSION = "0.4.1"
+VERSION = "0.5"
 FLATHUB_REPO = "https://dl.flathub.org/repo/flathub.flatpakrepo"
 BUNDLES = {
     "gaming": {
@@ -32,7 +32,6 @@ BUNDLES = {
         "apps": (
             ("OBS Studio", "com.obsproject.Studio"),
             ("Kdenlive", "org.kde.kdenlive"),
-            ("Krita", "org.kde.krita"),
             ("Blender", "org.blender.Blender"),
         ),
     },
@@ -48,6 +47,15 @@ BUNDLES = {
     },
 }
 OPEN_ACTIONS = {
+    "krita": {"title": "Krita", "argv": ("krita",)},
+    "lmms": {"title": "LMMS", "argv": ("lmms",)},
+    "supertux2": {"title": "SuperTux", "argv": ("supertux2",)},
+    "keepassxc": {"title": "KeePassXC", "argv": ("keepassxc",)},
+    "okular": {"title": "Okular", "argv": ("okular",)},
+    "kolourpaint": {"title": "KolourPaint", "argv": ("kolourpaint",)},
+    "kcalc": {"title": "KCalc", "argv": ("kcalc",)},
+    "kcolorchooser": {"title": "KColorChooser", "argv": ("kcolorchooser",)},
+    "kcharselect": {"title": "KCharSelect", "argv": ("kcharselect",)},
     "settings": {"title": "System Settings", "argv": ("systemsettings",)},
     "files": {"title": "File manager", "argv": ("dolphin",)},
     "gimp": {"title": "GIMP", "argv": ("gimp",)},
@@ -210,7 +218,7 @@ def _parser() -> argparse.ArgumentParser:
         ("status", "Show a small, local system report"),
         ("install", "Install an optional app bundle for your user"),
         ("open", "Open an application"),
-        ("update", "Run the Bazzite updater interactively"),
+        ("update", "Run the system updater interactively"),
         ("android-setup", "Open the upstream Waydroid initialization menu"),
         ("rollback", "Select the previous OS deployment for the next boot"),
     ):

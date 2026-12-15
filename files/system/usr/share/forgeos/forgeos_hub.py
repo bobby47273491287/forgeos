@@ -34,7 +34,7 @@ CORE_PATH = Path(__file__).resolve().with_name("forgeos_core.py")
 ICON_PATH = Path("/usr/share/icons/hicolor/scalable/apps/forgeos.svg")
 if not ICON_PATH.is_file():
     ICON_PATH = CORE_PATH.parents[1] / "icons/hicolor/scalable/apps/forgeos.svg"
-HELP_URL = "https://docs.bazzite.gg/"
+HELP_URL = "https://forgeos-studio.pages.dev/guide"
 
 STYLESHEET = """
 QWidget { font-family: 'Noto Sans', 'Segoe UI', sans-serif; font-size: 13px; }
@@ -120,7 +120,16 @@ class HubWindow(QMainWindow):
         installed_grid = QGridLayout()
         for i, (key, title) in enumerate((("gimp", "GIMP · Photos"), ("inkscape", "Inkscape · Vectors"),
                                         ("audacity", "Audacity · Audio"), ("vlc", "VLC · Media"),
-                                        ("filelight", "Filelight · Storage"), ("kate", "Kate · Code"))):
+                                        ("filelight", "Filelight · Storage"), ("kate", "Kate · Code"),
+                                        ("krita", "Krita · Painting"),
+                                        ("lmms", "LMMS · Music"),
+                                        ("supertux2", "SuperTux · Game"),
+                                        ("keepassxc", "KeePassXC · Passwords"),
+                                        ("okular", "Okular · Documents"),
+                                        ("kolourpaint", "KolourPaint · Sketch"),
+                                        ("kcalc", "KCalc · Calculator"),
+                                        ("kcolorchooser", "KColorChooser · Color"),
+                                        ("kcharselect", "KCharSelect · Symbols"))):
             installed_grid.addWidget(self.button(title, lambda app=key: self.open_app(app)), i // 2, i % 2)
         installed_layout.addLayout(installed_grid)
         layout.addWidget(installed)
@@ -153,7 +162,7 @@ class HubWindow(QMainWindow):
         android_layout = QVBoxLayout(android)
         android_layout.setContentsMargins(16, 14, 16, 14)
         android_layout.addWidget(label("Android applications", "sectionTitle"))
-        android_layout.addWidget(label("Waydroid runs Android in a container. Initialize it with Bazzite's setup menu first. Android images download separately; app compatibility varies.", "subtle"))
+        android_layout.addWidget(label("Waydroid runs Android in a container. Initialize it with the setup menu first. Android images download separately; app compatibility varies.", "subtle"))
         android_buttons = QHBoxLayout()
         android_buttons.addWidget(self.button("Set up Android", lambda: self.start_terminal(["android-setup"], "Waydroid setup requested. Choose initialization and optional components in the upstream menu.")))
         android_buttons.addWidget(self.button("Open Android", lambda: self.start_terminal(["open", "android"], "Waydroid launch requested; initialize it first if needed.")))
@@ -193,8 +202,8 @@ class HubWindow(QMainWindow):
         self.output.setPlainText("Reading local system information…")
         layout.addWidget(self.output)
         layout.addWidget(label(
-            "ForgeOS is an independent community image. Built on Fedora, Universal Blue, "
-            "and Bazzite; not an official release of those projects.", "subtle"))
+            "ForgeOS 0.5 is an independent Fedora-based desktop. "
+            "This alpha is intended for testing.", "subtle"))
         layout.addStretch()
         self.statusBar().showMessage("Ready · App collections may download automatically on first login")
         QTimer.singleShot(0, self.refresh_status)

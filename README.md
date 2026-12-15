@@ -7,13 +7,17 @@ or password. See [installation guidance](docs/install.html).
 
 A Fedora-based gaming desktop with creator tools, straightforward backup setup, and a small control hub. **ForgeOS is a working name.** This first edition targets x86-64 desktops and laptops with AMD or Intel graphics and uses KDE Plasma through Bazzite.
 
-**The latest installer is [0.4.1 revision 2](docs/RELEASE-0.4.1-r2.md). Full installation and hardware validation remain outstanding.** This repository contains the build recipe, application source, validation tools, and CI workflows. The source ZIP is not an installer; the ISO is a separate artifact. See [current release notes](docs/RELEASE-0.4.1-r2.md) for its checksum and test limits. An image-signing public key is included; the previous builder disk is missing and the private key is unavailable. See [STATUS.md](STATUS.md) for verified results and remaining milestones.
+**The latest installer is [0.5 KDE Alpha](https://forgeos-studio.pages.dev/download/forgeos-0.5-kde-alpha.iso). Full installation and hardware validation remain outstanding.** This repository contains the build recipe, application source, validation tools, and CI workflows. The source ZIP is not an installer; the ISO is a separate artifact. See [current release notes](https://github.com/bobby47273491287/forgeos/releases/tag/v0.5.0-alpha) for its checksum and test limits. An image-signing public key is included; the previous builder disk is missing and the private key is unavailable. See [STATUS.md](STATUS.md) for verified results and remaining milestones.
 
 ## Begin in three steps
 
 1. Read the default application list below; internet access is required for first-login app downloads.
 2. Follow [BUILD.md](docs/BUILD.md) to build locally on Linux or publish your image using GitHub Actions.
 3. Build an ISO and follow [TESTING.md](docs/TESTING.md) in a virtual machine before installing on your computer.
+
+## Changes in 0.5
+
+The new image includes Krita, LMMS, SuperTux, KeePassXC, Okular, KolourPaint, KCalc, KCharSelect and KColorChooser. The ForgeOS Hub opens on first login. The desktop uses a new evening wallpaper and ForgeOS system identity. The base remains Bazzite.
 
 ## Changes in 0.4.1
 

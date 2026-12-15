@@ -34,9 +34,10 @@ class WebsiteTest(unittest.TestCase):
                 elif parsed.fragment:
                     self.assertIn(parsed.fragment, page.ids)
 
-    def test_site_does_not_offer_an_unpublished_iso(self):
+    def test_full_iso_links(self):
         source = (DOCS / 'index.html').read_text(encoding='utf-8')
-        self.assertIn('No public installer download yet.', source)
+        self.assertIn('https://forgeos-studio.pages.dev/download/forgeos-0.5-kde-alpha.iso', source)
+        self.assertIn('https://forgeos-studio.pages.dev/download/forgeos-0.5-kde-alpha.iso', (DOCS / 'install.html').read_text(encoding='utf-8'))
         self.assertNotIn('href="forgeos.iso"', source)
 
     def test_pages_use_local_assets_compatible_with_strict_csp(self):
