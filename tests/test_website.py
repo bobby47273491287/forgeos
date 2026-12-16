@@ -31,8 +31,23 @@ class WebsiteTest(unittest.TestCase):
                     continue
                 if parsed.path:
                     self.assertTrue((source.parent / unquote(parsed.path)).is_file(), link)
+                    if parsed.fragment:
+                        target = Page()
+                        target.feed((source.parent / unquote(parsed.path)).read_text(encoding='utf8'))
+                        self.assertIn(parsed.fragment, target.ids, link)
                 elif parsed.fragment:
                     self.assertIn(parsed.fragment, page.ids)
+
+    def test_navigation_and_installers(self):
+        for source in DOCS.glob('*.html'):
+            page = Page()
+            page.feed(source.read_text(encoding='utf8'))
+            for link in ('downloads.html', 'install.html', 'index.html#editions', 'ai.html', 'help.html'):
+                self.assertIn(link, page.links, source.name)
+        for slug in ('kde', 'gnome', 'hyprland', 'harbour'):
+            link = f'https://forgeos-studio.pages.dev/download/forgeos-0.5-{slug}-alpha.iso'
+            for file in ('index.html', 'downloads.html', 'install.html', slug + '.html'):
+                self.assertIn(link, (DOCS / file).read_text(encoding='utf8'))
 
     def test_full_iso_links(self):
         source = (DOCS / 'index.html').read_text(encoding='utf-8')

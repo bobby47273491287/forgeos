@@ -1,5 +1,7 @@
 # ForgeOS 0.5 alpha
 
+[Desktop comparison](https://forgeos-studio.pages.dev/#editions) · [Download installers](https://forgeos-studio.pages.dev/downloads.html) · [Install guide](https://forgeos-studio.pages.dev/install.html) · [AI Q&A](#ai-in-forgeos)
+
 **Account setup corrected:** the original KDE ISO inherited a
 Fedora profile that hid user account creation. Do not reinstall from that ISO.
 The corrected installer restores the account page; there is no default username
@@ -90,3 +92,31 @@ Original ForgeOS source is provided under the MIT license in `LICENSE`. Fedora, 
 ## Default image applications
 
 All desktop recipes now include automatic per-user installation of Heroic, ProtonUp-Qt, Lutris, Bottles, OBS Studio, Kdenlive, Krita, Blender, and Pika Backup. These Flatpaks download on login and are not an offline ISO payload. Steam and Waydroid commands are checked during image construction; Android setup and launch menu entries are included. Android images and Proton runners download separately. The KDE image is built; first-login downloads and Android app compatibility still need end-to-end testing.
+
+## AI in ForgeOS
+
+### Was AI used to build ForgeOS?
+
+Yes. The project owner chose the goals, desktop editions and design direction. OpenAI Codex helped write and edit build scripts, desktop settings, the website, documentation and tests. It also ran build and publishing tools.
+
+### Did AI create the whole operating system?
+
+ForgeOS builds on Fedora and Bazzite. The Linux kernel, desktop environments and bundled applications come from their respective developers. The ForgeOS work combines and customizes those projects.
+
+### Are the desktop previews real screenshots?
+
+The desktop previews are layout illustrations made with ForgeOS wallpapers. The Hub image is a capture of the application. It does not show a full installed session.
+
+### Do I need an AI account to use ForgeOS?
+
+No AI account is required to download the ISO or run the installer. The website has no AI chat or AI tracking feature. Individual apps and online services may have their own account requirements.
+
+### How was the AI-assisted work checked?
+
+Checks included source tests, ISO checksums and download tests. The GNOME, Hyprland and Harbour installers reached user creation in QEMU text mode. Full graphical installs remain unverified. Hyprland had rendering problems in a nested display test.
+
+### Can AI make mistakes here?
+
+Yes. Generated code and instructions can be wrong even when automated tests pass. These unsigned alpha builds have no public OS update feed. Test in a VM, keep backups and report errors with your edition and the steps that triggered them. Remove personal information from logs before posting.
+
+[Report an issue](https://github.com/bobby47273491287/forgeos/issues)
