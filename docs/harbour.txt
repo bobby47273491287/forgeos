@@ -1,0 +1,7 @@
+ForgeOS 0.5 Harbour Alpha
+Harbour is an independent KDE Plasma layout inspired by macOS. It runs Linux applications.
+Use the top-left ForgeOS menu to find apps. Compatible apps show their menus in the top bar.
+The floating dock includes Files, ForgeOS Hub, Krita, Kate, Steam, Konsole and Settings.
+Window controls are on the left. Press Alt+Space to search.
+For a fresh setup, create your own account and password. There is no automatic login.
+Test in a virtual machine and keep backups. This is an unsigned alpha without a public OS update feed.

@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="3840" height="2160" viewBox="0 0 1920 1080">
+<title>ForgeOS Harbour — Afterglow</title>
+<defs>
+<linearGradient id="sky" x2=".2" y2="1"><stop stop-color="#303970"/><stop offset=".43" stop-color="#9b77ae"/><stop offset=".77" stop-color="#ffb098"/><stop offset="1" stop-color="#fcdcb8"/></linearGradient>
+<linearGradient id="bay" x2=".67" y2="1"><stop stop-color="#ffd2a2"/><stop offset=".32" stop-color="#c480a7"/><stop offset=".76" stop-color="#574d95"/><stop offset="1" stop-color="#282e65"/></linearGradient>
+<linearGradient id="point" x2=".6" y2="1"><stop stop-color="#5355a4"/><stop offset=".54" stop-color="#242b61"/><stop offset="1" stop-color="#101b38"/></linearGradient>
+<linearGradient id="ridge" x2="1" y2=".3"><stop stop-color="#162442"/><stop offset="1" stop-color="#57407c"/></linearGradient>
+</defs>
+<rect width="1920" height="1080" fill="url(#sky)"/>
+<circle cx="1260" cy="451" r="124" fill="#ffe5bd"/>
+<path d="M0 450 Q240 280 602 455 T1180 505 Q1300 448 1560 390 T1920 320 V710 H0Z" fill="#ae749a"/>
+<path d="M0 370 Q326 430 552 528 T1120 558 Q1490 368 1920 460 V650 H0Z" fill="#815e99"/>
+<path d="M0 574 H1920 V1080 H0Z" fill="url(#bay)"/>
+<path d="M1920 285 C1560 380 1535 520 1330 551 Q1000 605 1414 604 Q1840 606 1620 657 Q1498 678 1290 707 C1110 731 1660 730 1920 801Z" fill="url(#ridge)"/>
+<path d="M0 240 C350 250 332 457 690 534 C1090 627 431 593 622 666 C760 725 1030 685 1194 765 Q1405 875 1920 849 V1080 H0Z" fill="url(#point)"/>
+<path d="M0 570 C414 631 433 813 808 809 S1380 1082 1920 897 V1080 H0Z" fill="#14203d"/>
+</svg>

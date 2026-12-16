@@ -1,24 +1,25 @@
-# Choose your ForgeOS desktop
+# ForgeOS 0.5 desktop editions
 
-All editions are source alphas, not validated installers. They target AMD/Intel x86-64 PCs. Build them separately; do not layer GNOME and KDE desktop groups onto a running Atomic system.
+These x86-64 test installers are built from the ForgeOS 0.5 KDE image. Both include the same gaming, creative and backup tools and retain Plasma for recovery. The recipes describe future source builds. The local installers use new OCI layers on the existing image. They are unsigned. There is no OS update feed.
 
-| Edition | Recipe | What it contains |
-| --- | --- | --- |
-| KDE | `recipe.yml` | Bazzite KDE, ForgeOS Hub, custom wallpaper, optional Studio theme |
-| GNOME | `gnome.yml` | Bazzite GNOME plus the same Hub, app packs, and Android setup; Konsole is included for interactive tasks |
-| Hyprland experimental | `hyprland.yml` | Bazzite KDE fallback plus an additional Hyprland login session, Waybar, Wofi, and Mako |
-| Forge Studio | Included in KDE | KDE appearance with a single bottom panel, standard window controls and muted colors |
+## GNOME
 
-## Forge Studio
-
-On KDE, open System Settings → Colors & Themes → Global Theme and choose **Forge Studio**. Apply its desktop layout only if you want your panel arrangement replaced. Record or back up your existing configuration first. The theme supplies a top menu bar, centered app dock, left-side window controls, and ForgeOS artwork. It uses existing Breeze components and original layout code, not Apple assets. This layout still requires Plasma runtime testing.
+Choose GNOME using the gear menu in GDM. Press Super to open Activities. The favourites include Files, Ptyxis, Steam, Krita and ForgeOS Hub. The desktop uses the ForgeOS evening landscape and dark appearance. The Fedora Xwayland package replaces the Terra variant to meet GNOME session dependencies.
 
 ## Hyprland
 
-This optional recipe enables the `craftidore/wayblueorg-hyprland` community COPR, also referenced by Wayblue's Hyprland recipe. It is separate from Fedora's official repositories. Repository availability for the Fedora release used by Bazzite must be checked at build time; a missing package is a build failure, not something to bypass by mixing Fedora releases.
+Select ForgeOS Hyprland from the SDDM session list. Waybar shows workspaces, time, audio and connectivity. Wofi opens with Super+D. Super+Enter starts Konsole, Super+H opens ForgeOS Hub, Super+L locks and Super+Shift+E exits. See [all shortcuts](hyprland.txt). A custom Lua file can override settings in `~/.config/hypr/local.lua`.
 
-Choose **ForgeOS Hyprland (experimental)** on the login screen. KDE remains available if the session fails. Super+Enter opens a terminal, Super+D opens the launcher, Super+H opens the Hub, and Super+Shift+E exits. The sample keyboard layout is US; copy and adapt the configuration for your layout and monitor setup.
+Hyprland and its companion components come from the [ashbuk Fedora COPR](https://github.com/AshBuk/Hyprland-Fedora). Use a Wayland-capable GPU. Basic graphics can help the installer but may prevent the compositor from running. If the session fails, choose Plasma. Verify screen locking, suspend and resume before leaving a machine unattended.
 
-The sample does not configure a screen locker or automatic idle locking. Use KDE for normal unattended use until a locker and idle policy are integrated and tested. Screen sharing, portals, suspend, authentication, accessibility, and gaming need additional session testing. This is an experimental compositor configuration, not a completed desktop environment.
+## Testing
 
-References: [Bazzite image choices](https://docs.bazzite.gg/General/FAQ/), [Wayblue Hyprland modules](https://github.com/wayblueorg/wayblue/blob/live/recipes/common/hyprland-modules.yml), [KDE Global Themes](https://develop.kde.org/docs/plasma/), [Hyprland documentation](https://wiki.hypr.land/).
+Start with a clean virtual disk and create your own account. No default password is configured. The local launchers use different virtual disks for each desktop. Eject the installation media after setup. Test on spare hardware before making these your main OS.
+
+## Harbour
+
+This Plasma edition uses an original coastal wallpaper, a floating dock and a global menu for compatible apps. See [Harbour controls](harbour.txt). It runs Linux software.
+
+## Download format
+
+The website serves one ISO per edition. GitHub hosts the shared KDE parts and the additional bytes for each edition. The download worker streams them in the order recorded in scripts/release.json. Each span gives the source index, byte offset and length. Source 4 is the edition delta. Do not flash individual parts or delta files.

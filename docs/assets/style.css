@@ -6,3 +6,8 @@
 section.cookie-notice{padding:20px;border:1px solid #697580}
 
 #verify code{overflow-wrap:anywhere;white-space:pre-wrap}.cookie-notice{font-size:14px}section.cookie-notice{padding:16px 20px}.cookie-notice h2{margin-bottom:6px}.cookie-status:empty{display:none}
+
+.edition{display:grid;grid-template-columns:1fr auto;align-items:center;gap:2rem;padding:1.2rem 0;border-top:1px solid var(--line)}
+.edition h3,.edition p{margin:0}.edition>div+div{display:grid;gap:.3rem;text-align:center;font-size:.92rem}
+#verify code{white-space:pre-wrap;overflow-wrap:anywhere}
+@media(max-width:640px){.edition{grid-template-columns:1fr;gap:.8rem}.edition>div+div{display:flex;align-items:center;gap:1rem;flex-wrap:wrap}}

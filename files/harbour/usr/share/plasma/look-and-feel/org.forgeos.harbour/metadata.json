@@ -1,0 +1,15 @@
+{
+  "KPackageStructure": "Plasma/LookAndFeel",
+  "KPlugin": {
+    "Id": "org.forgeos.harbour",
+    "Name": "Forge Harbour",
+    "Description": "Top menu bar, floating dock and the Afterglow landscape",
+    "Version": "0.5",
+    "License": "MIT",
+    "Authors": [
+      {
+        "Name": "ForgeOS contributors"
+      }
+    ]
+  }
+}

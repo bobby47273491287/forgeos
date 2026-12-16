@@ -1,0 +1,53 @@
+name: forgeos-harbour
+description: Fedora gaming desktop with creator tools and guided backups.
+base-image: ghcr.io/ublue-os/bazzite
+image-version: stable
+modules:
+- type: dnf
+  install:
+    packages:
+    - python3-pyside6
+    - konsole
+    - gimp
+    - inkscape
+    - audacity
+    - vlc
+    - filelight
+    - kate
+    - krita
+    - lmms
+    - supertux
+    - keepassxc
+    - okular
+    - kolourpaint
+    - kcalc
+    - kcolorchooser
+    - kcharselect
+- type: files
+  files:
+  - source: system
+    destination: /
+  - source: harbour
+    destination: /
+- type: script
+  scripts:
+  - finalize.sh
+  - harbour.sh
+- type: os-release
+  properties:
+    NAME: ForgeOS
+    PRETTY_NAME: ForgeOS 0.5 Harbour Alpha
+- type: default-flatpaks@v2
+  configurations:
+  - scope: user
+    notify: true
+    install:
+    - com.heroicgameslauncher.hgl
+    - net.davidotek.pupgui2
+    - net.lutris.Lutris
+    - com.usebottles.bottles
+    - com.obsproject.Studio
+    - org.kde.kdenlive
+    - org.blender.Blender
+    - org.gnome.World.PikaBackup
+- type: signing

@@ -1,13 +1,13 @@
-# ForgeOS 0.4.1 alpha
+# ForgeOS 0.5 alpha
 
 **Account setup corrected:** the original KDE ISO inherited a
 Fedora profile that hid user account creation. Do not reinstall from that ISO.
 The corrected installer restores the account page; there is no default username
 or password. See [installation guidance](docs/install.html).
 
-A Fedora-based gaming desktop with creator tools, straightforward backup setup, and a small control hub. **ForgeOS is a working name.** This first edition targets x86-64 desktops and laptops with AMD or Intel graphics and uses KDE Plasma through Bazzite.
+A Fedora-based gaming desktop with creator tools, straightforward backup setup, and a small control hub. **ForgeOS is a working name.** The four desktop editions target x86-64 desktops and laptops with AMD or Intel graphics and share a Bazzite base.
 
-**The latest installer is [0.5 KDE Alpha](https://forgeos-studio.pages.dev/download/forgeos-0.5-kde-alpha.iso). Full installation and hardware validation remain outstanding.** This repository contains the build recipe, application source, validation tools, and CI workflows. The source ZIP is not an installer; the ISO is a separate artifact. See [current release notes](https://github.com/bobby47273491287/forgeos/releases/tag/v0.5.0-alpha) for its checksum and test limits. An image-signing public key is included; the previous builder disk is missing and the private key is unavailable. See [STATUS.md](STATUS.md) for verified results and remaining milestones.
+**[Download ForgeOS 0.5 Alpha](https://forgeos-studio.pages.dev/#editions)** in KDE Plasma, GNOME, Hyprland or Harbour (macOS-inspired Plasma). This repository contains the build recipe, application source, validation tools, and CI workflows. The source ZIP is not an installer; the ISO is a separate artifact. See [current release notes](https://github.com/bobby47273491287/forgeos/releases/tag/v0.5.0-alpha) for its checksum and test limits. An image-signing public key is included; the previous builder disk is missing and the private key is unavailable. See [STATUS.md](STATUS.md) for verified results and remaining milestones.
 
 ## Begin in three steps
 
@@ -89,4 +89,4 @@ Original ForgeOS source is provided under the MIT license in `LICENSE`. Fedora, 
 
 ## Default image applications
 
-All three desktop recipes now include automatic per-user installation of Heroic, ProtonUp-Qt, Lutris, Bottles, OBS Studio, Kdenlive, Krita, Blender, and Pika Backup. These Flatpaks download on login and are not an offline ISO payload. Steam and Waydroid commands are checked during image construction; Android setup and launch menu entries are included. Android images and Proton runners download separately. The KDE image is built; first-login downloads and Android app compatibility still need end-to-end testing.
+All desktop recipes now include automatic per-user installation of Heroic, ProtonUp-Qt, Lutris, Bottles, OBS Studio, Kdenlive, Krita, Blender, and Pika Backup. These Flatpaks download on login and are not an offline ISO payload. Steam and Waydroid commands are checked during image construction; Android setup and launch menu entries are included. Android images and Proton runners download separately. The KDE image is built; first-login downloads and Android app compatibility still need end-to-end testing.

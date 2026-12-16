@@ -1,5 +1,9 @@
 # ForgeOS development log
 
+## 16 December 2026 - 0.5 desktop editions
+
+GNOME, Hyprland and Harbour passed media checks and reached user creation in QEMU text mode via the installer kernel and initrd. Full graphical installs remain unverified. Hyprland passed configuration validation but had rendering errors in a nested session. See [edition notes](docs/EDITIONS.md).
+
 ## 14 December 2026 — installer revision 2
 
 Added basic graphics and startup messages to the main boot menu. The installed OS remains at 0.4.1. See the [revision notes](docs/RELEASE-0.4.1-r2.md) for verification and recovery instructions.

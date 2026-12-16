@@ -1,0 +1,23 @@
+ForgeOS 0.5 Hyprland Alpha - x86-64
+Use a 16 GB or larger USB drive for physical media. Choose your account and password during setup.
+After installing, eject the ISO. Select ForgeOS Hyprland in the session menu before signing in.
+An accelerated Wayland graphics driver is recommended. If the tiling session fails, choose Plasma instead.
+
+Super is the Windows key. Shortcuts
+Super + Enter       Terminal
+Super + D           Application launcher
+Super + H           ForgeOS Hub
+Super + E           Files
+Super + L           Lock
+Super + Q           Close the active window
+Super + F           Fullscreen
+Super + Space       Toggle floating
+Super + 1 to 9      Change workspace
+Super + Shift + 1 to 9   Move window to workspace
+Super + Shift + S   Copy a region to the clipboard
+Super + Shift + E   End session
+
+The default configuration loads ~/.config/hypr/local.lua for personal changes.
+Check locking and resume before relying on them. Save work before exiting.
+This unsigned experimental build uses the ashbuk/Hyprland-Fedora community COPR for Hyprland.
+There is no public OS update feed. Keep backups.

@@ -1,12 +1,19 @@
 // Cloudflare Pages advanced mode. The release manifest is supplied at packaging time.
-const {file, tag, sizes, sha} = RELEASE_MANIFEST
-const total = sizes.reduce((a,b) => a+b, 0)
-const base = 'https://github.com/bobby47273491287/forgeos/releases/download/' + tag + '/'
-const etag = '"' + sha + '"'
+const release = RELEASE_MANIFEST
+const base = 'https://github.com/bobby47273491287/forgeos/releases/download/' + release.tag + '/'
+const primary = {
+  file:release.file, sha:release.sha,
+  size:release.sizes.reduce((a,b)=>a+b,0),
+  spans:release.sizes.map((size,i)=>[i,0,size])
+}
 
 export default {
   async fetch(request, env) {
-    if (new URL(request.url).pathname !== '/download/' + file) return env.ASSETS.fetch(request)
+    const path = new URL(request.url).pathname
+    const image = [primary,...(release.editions || [])].find(item=>path==='/download/'+item.file)
+    if (!image) return env.ASSETS.fetch(request)
+    const {file, size:total, sha, spans, deltaSize} = image
+    const etag = '"' + sha + '"'
     if (!['GET','HEAD'].includes(request.method)) return new Response(null,{status:405, headers:{Allow:'GET, HEAD'}})
     const headers = new Headers({
       'Content-Type':'application/octet-stream',
@@ -32,10 +39,16 @@ export default {
     if (request.method === 'HEAD') return new Response(null,{headers,status})
     const slices = []
     let offset = 0
-    for (const [i,size] of sizes.entries()) {
-      const a = Math.max(start-offset,0), b = Math.min(end-offset,size-1)
-      if (a<=b) slices.push({url:base+file+'.'+String(i+1).padStart(3,'0'),a,b,size})
-      offset += size
+    // Spans point to the four immutable KDE parts or this edition's additional data.
+    for (const [part,sourceOffset,count] of spans) {
+      const a = Math.max(start-offset,0), b = Math.min(end-offset,count-1)
+      if (a<=b) {
+        const extra = part === release.sizes.length
+        const size = extra ? deltaSize : release.sizes[part]
+        const url = base + (extra ? file+'.delta' : release.file+'.'+String(part+1).padStart(3,'0'))
+        slices.push({url,a:a+sourceOffset,b:b+sourceOffset,size})
+      }
+      offset += count
     }
     async function open({url,a,b,size}) {
       const r = await fetch(url,{headers:{Range:'bytes='+a+'-'+b,'Accept-Encoding':'identity','User-Agent':'ForgeOS-ISO/1.0'},redirect:'follow'})
@@ -48,7 +61,7 @@ export default {
     }
     let body
     try { body = await open(slices[0]) }
-    catch { return new Response('Download temporarily unavailable. Use the GitHub release linked on the installation page.',{status:502}) }
+    catch { return new Response('Download temporarily unavailable. Please retry or read the installation guide.',{status:502}) }
     const {readable,writable} = new FixedLengthStream(length)
     async function pump() {
       for (let i=0;i<slices.length;i++) {

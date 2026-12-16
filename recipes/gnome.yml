@@ -1,6 +1,6 @@
 name: forgeos-gnome
-description: ForgeOS GNOME gaming and creator desktop.
-base-image: ghcr.io/ublue-os/bazzite-gnome
+description: Fedora gaming desktop with creator tools and guided backups.
+base-image: ghcr.io/ublue-os/bazzite
 image-version: stable
 modules:
 - type: dnf
@@ -14,17 +14,54 @@ modules:
     - vlc
     - filelight
     - kate
+    - krita
+    - lmms
+    - supertux
+    - keepassxc
+    - okular
+    - kolourpaint
+    - kcalc
+    - kcolorchooser
+    - kcharselect
+- type: script
+  scripts:
+  - gnome-xwayland.sh
+- type: dnf
+  install:
+    packages:
+    - gnome-shell
+    - gnome-session-wayland-session
+    - gdm
+    - gnome-control-center
+    - gnome-settings-daemon
+    - gnome-keyring
+    - gnome-keyring-pam
+    - nautilus
+    - gnome-text-editor
+    - gnome-system-monitor
+    - gnome-calculator
+    - gnome-backgrounds
+    - gnome-tweaks
+    - xdg-desktop-portal-gnome
+    - gnome-shell-extension-appindicator
+    - ptyxis
+    - gvfs-mtp
+    - gvfs-smb
+    - sushi
 - type: files
   files:
   - source: system
     destination: /
+  - source: gnome
+    destination: /
 - type: script
   scripts:
   - finalize.sh
+  - gnome-defaults.sh
 - type: os-release
   properties:
     NAME: ForgeOS
-    PRETTY_NAME: ForgeOS 0.4 GNOME (Bazzite-based)
+    PRETTY_NAME: ForgeOS 0.5 GNOME Alpha
 - type: default-flatpaks@v2
   configurations:
   - scope: user
@@ -36,7 +73,6 @@ modules:
     - com.usebottles.bottles
     - com.obsproject.Studio
     - org.kde.kdenlive
-    - org.kde.krita
     - org.blender.Blender
     - org.gnome.World.PikaBackup
 - type: signing
