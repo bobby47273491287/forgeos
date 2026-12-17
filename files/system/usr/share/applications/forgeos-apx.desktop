@@ -1,0 +1,9 @@
+[Desktop Entry]
+Name=Apx Subsystems
+Comment=Create Linux environments or open a subsystem
+Exec=/usr/bin/forgeos-apx
+Icon=utilities-terminal
+Type=Application
+Terminal=true
+Categories=System;
+Keywords=Debian;Ubuntu;Fedora;Arch;Podman;Distrobox;

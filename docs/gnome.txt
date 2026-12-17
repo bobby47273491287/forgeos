@@ -1,8 +1,8 @@
-ForgeOS 0.5 GNOME Alpha - x86-64
+ForgeOS 0.5.1 GNOME Alpha - x86-64
 Start with a fresh 64 GiB or larger virtual disk. Use a 16 GB or larger USB drive for physical media.
 Choose your own account and password during setup. Eject the ISO after installation.
 At GDM, select your account and choose GNOME from the gear menu. Plasma is also available.
 Press Super for Activities. Search for ForgeOS Hub, Files, Ptyxis or Tweaks.
 The Hub opens once at first login. Its desktop settings button opens GNOME Settings.
-This unsigned alpha uses Fedora GNOME 51 on the ForgeOS 0.5 gaming image.
+This unsigned alpha uses Fedora GNOME 51 on the ForgeOS 0.5.1 gaming image.
 There is no public OS update feed. Back up your files before installing.

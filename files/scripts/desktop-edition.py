@@ -25,14 +25,14 @@ if dm.is_symlink():
 dm.symlink_to(unit)
 write('/usr/lib/systemd/system-preset/01-forgeos-desktop.preset',
       'enable '+manager+'.service\ndisable plasmalogin.service\n')
-change('/usr/lib/os-release', '0.5 KDE Alpha', '0.5 '+name+' Alpha')
+change('/usr/lib/os-release', '0.5.1 KDE Alpha', '0.5.1 '+name+' Alpha')
 change('/usr/lib/os-release', '(KDE Alpha)', '('+name+' Alpha)')
 change('/usr/lib/os-release', 'VARIANT="KDE Plasma"', 'VARIANT="'+name+'"')
 change('/usr/lib/os-release', 'VARIANT_ID="kde"', 'VARIANT_ID="'+edition+'"')
 change('/usr/lib/os-release','IMAGE_ID="forgeos"',f'IMAGE_ID="forgeos-{edition}"')
-change('/usr/lib/os-release','BOOTLOADER_NAME="ForgeOS 0.5"',f'BOOTLOADER_NAME="ForgeOS 0.5 {name}"')
+change('/usr/lib/os-release','BOOTLOADER_NAME="ForgeOS 0.5.1"',f'BOOTLOADER_NAME="ForgeOS 0.5.1 {name}"')
 for p in Path('/usr/share/ublue-os/motd').glob('template*.md'):
-    change(p, '0.5 · KDE', '0.5 · '+name)
+    change(p, '0.5.1 · KDE', '0.5.1 · '+name)
 if edition == 'gnome':
     assert Path('/usr/share/wayland-sessions/gnome.desktop').exists()
     change('/etc/xdg/autostart/forgeos-welcome.desktop','OnlyShowIn=KDE;', 'OnlyShowIn=GNOME;KDE;')

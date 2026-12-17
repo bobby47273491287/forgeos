@@ -10,7 +10,7 @@ const primary = {
 export default {
   async fetch(request, env) {
     const path = new URL(request.url).pathname
-    const image = [primary,...(release.editions || [])].find(item=>path==='/download/'+item.file)
+    const image = [primary,...(release.editions || []),...(release.current || [])].find(item=>path==='/download/'+item.file)
     if (!image) return env.ASSETS.fetch(request)
     const {file, size:total, sha, spans, deltaSize} = image
     const etag = '"' + sha + '"'

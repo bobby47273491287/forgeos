@@ -7,8 +7,9 @@ import zipfile
 scripts = Path(__file__).resolve().parent
 docs = scripts.parent / 'docs'
 manifest = json.loads((scripts/'release.json').read_text())
-assert manifest['file'] in (docs/'index.html').read_text(encoding='utf8')
-assert manifest['sha'] in (docs/'install.html').read_text(encoding='utf8')
+for item in manifest['current']:
+    assert item['file'] in (docs/'index.html').read_text(encoding='utf8')
+    assert item['sha'] in (docs/'install.html').read_text(encoding='utf8')
 worker = (scripts/'download-worker.js').read_text().replace('RELEASE_MANIFEST',json.dumps(manifest))
 with zipfile.ZipFile(sys.argv[1],'w',zipfile.ZIP_DEFLATED) as z:
     for f in docs.rglob('*'):

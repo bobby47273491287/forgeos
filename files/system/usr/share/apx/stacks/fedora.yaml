@@ -1,0 +1,5 @@
+name: fedora
+base: registry.fedoraproject.org/fedora:45
+packages: []
+pkgmanager: dnf
+builtin: true

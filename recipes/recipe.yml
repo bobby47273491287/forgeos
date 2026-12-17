@@ -30,10 +30,11 @@ modules:
 - type: script
   scripts:
   - finalize.sh
+  - apx-wallpaper.sh
 - type: os-release
   properties:
     NAME: ForgeOS
-    PRETTY_NAME: ForgeOS 0.5 KDE Alpha
+    PRETTY_NAME: ForgeOS 0.5.1 KDE Alpha
 - type: default-flatpaks@v2
   configurations:
   - scope: user

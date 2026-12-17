@@ -13,11 +13,11 @@ def edit(file, changes):
 
 for fn in ['kdeglobals','ksplashrc']:
     edit('/etc/xdg/'+fn,{'org.forgeos.studio':'org.forgeos.harbour','ForgeStudio':'ForgeHarbour','139,166,194':'156,164,255'})
-edit('/etc/xdg/kcm-about-distrorc',{'Alpha 0.5':'Harbour 0.5 Alpha','Alpha 0.4':'Harbour 0.5 Alpha'})
+edit('/etc/xdg/kcm-about-distrorc',{'Alpha 0.5.1':'Harbour 0.5.1 Alpha','Alpha 0.4':'Harbour 0.5.1 Alpha'})
 edit('/usr/share/forgeos/greeter-kdeglobals',{'org.forgeos.studio':'org.forgeos.harbour','ForgeStudio':'ForgeHarbour'})
-edit('/usr/lib/os-release',{'0.5 KDE Alpha':'0.5 Harbour Alpha','(KDE Alpha)':'(Harbour Alpha)','VARIANT_ID="kde"':'VARIANT_ID="harbour"','VARIANT="KDE Plasma"':'VARIANT="Harbour"','IMAGE_ID="forgeos"':'IMAGE_ID="forgeos-harbour"','BOOTLOADER_NAME="ForgeOS 0.5"':'BOOTLOADER_NAME="ForgeOS 0.5 Harbour"'})
+edit('/usr/lib/os-release',{'0.5.1 KDE Alpha':'0.5.1 Harbour Alpha','(KDE Alpha)':'(Harbour Alpha)','VARIANT_ID="kde"':'VARIANT_ID="harbour"','VARIANT="KDE Plasma"':'VARIANT="Harbour"','IMAGE_ID="forgeos"':'IMAGE_ID="forgeos-harbour"','BOOTLOADER_NAME="ForgeOS 0.5.1"':'BOOTLOADER_NAME="ForgeOS 0.5.1 Harbour"'})
 for p in Path('/usr/share/ublue-os/motd').glob('template*.md'):
-    edit(p,{'0.5 · KDE':'0.5 · Harbour'})
+    edit(p,{'0.5.1 · KDE':'0.5.1 · Harbour'})
 cfg=configparser.ConfigParser(interpolation=None,strict=False)
 cfg.optionxform=str
 cfg.read('/etc/xdg/kwinrc')

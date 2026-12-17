@@ -1,0 +1,5 @@
+name: arch
+base: docker.io/library/archlinux:latest
+packages: []
+pkgmanager: pacman
+builtin: true

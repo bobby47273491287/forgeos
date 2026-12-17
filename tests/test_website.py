@@ -45,14 +45,14 @@ class WebsiteTest(unittest.TestCase):
             for link in ('downloads.html', 'install.html', 'index.html#editions', 'ai.html', 'help.html'):
                 self.assertIn(link, page.links, source.name)
         for slug in ('kde', 'gnome', 'hyprland', 'harbour'):
-            link = f'https://forgeos-studio.pages.dev/download/forgeos-0.5-{slug}-alpha.iso'
+            link = f'https://forgeos-studio.pages.dev/download/forgeos-0.5.1-{slug}-alpha.iso'
             for file in ('index.html', 'downloads.html', 'install.html', slug + '.html'):
                 self.assertIn(link, (DOCS / file).read_text(encoding='utf8'))
 
     def test_full_iso_links(self):
         source = (DOCS / 'index.html').read_text(encoding='utf-8')
-        self.assertIn('https://forgeos-studio.pages.dev/download/forgeos-0.5-kde-alpha.iso', source)
-        self.assertIn('https://forgeos-studio.pages.dev/download/forgeos-0.5-kde-alpha.iso', (DOCS / 'install.html').read_text(encoding='utf-8'))
+        self.assertIn('https://forgeos-studio.pages.dev/download/forgeos-0.5.1-kde-alpha.iso', source)
+        self.assertIn('https://forgeos-studio.pages.dev/download/forgeos-0.5.1-kde-alpha.iso', (DOCS / 'install.html').read_text(encoding='utf-8'))
         self.assertNotIn('href="forgeos.iso"', source)
 
     def test_pages_use_local_assets_compatible_with_strict_csp(self):

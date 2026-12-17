@@ -1,0 +1,14 @@
+model: 2
+name: apt
+needsudo: true
+builtin: true
+cmdautoremove: apt-get autoremove
+cmdclean: apt-get clean
+cmdinstall: apt-get install
+cmdlist: apt list --installed
+cmdpurge: apt-get purge
+cmdremove: apt-get remove
+cmdsearch: apt-cache search
+cmdshow: apt-cache show
+cmdupdate: apt-get update
+cmdupgrade: apt-get upgrade

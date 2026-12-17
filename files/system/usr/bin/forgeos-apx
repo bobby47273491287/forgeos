@@ -1,0 +1,28 @@
+#!/usr/bin/bash
+set -u
+if (( EUID == 0 )); then echo "Run as your normal desktop user."; exit 1; fi
+echo "ForgeOS • Apx subsystems"
+echo "Images download on first use. Containers can access your home folder."
+echo "Only install software you trust. Type exit to leave a subsystem."
+while true; do
+  echo
+  echo "1  Create    2  Enter    3  List    4  Help    5  Quit"
+  read -rp "Choice: " choice || break
+  case "$choice" in
+    1)
+      read -rp "Stack (debian, ubuntu, fedora, arch): " stack || break
+      case "$stack" in debian|ubuntu|fedora|arch) ;; *) echo 'Unknown stack'; continue;; esac
+      read -rp "New subsystem name (for example, tools): " box || break
+      [[ $box =~ ^[a-z][a-z0-9-]{0,30}$ ]] || { echo 'Use lowercase letters, digits and hyphens.'; continue; }
+      apx subsystems new --stack "$stack" --name "$box"
+      ;;
+    2)
+      apx subsystems list
+      read -rp "Subsystem to enter: " box || break
+      [[ $box =~ ^[a-z][a-z0-9-]{0,30}$ ]] && apx "$box" enter
+      ;;
+    3) apx stacks list; apx subsystems list;;
+    4) cat /usr/share/doc/forgeos-apx/README.txt;;
+    5|q) break;;
+  esac
+done

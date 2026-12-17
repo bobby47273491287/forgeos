@@ -1,0 +1,5 @@
+name: debian
+base: docker.io/library/debian:trixie
+packages: []
+pkgmanager: apt
+builtin: true

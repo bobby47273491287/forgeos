@@ -1,0 +1,14 @@
+model: 2
+name: dnf
+needsudo: true
+builtin: true
+cmdautoremove: dnf autoremove
+cmdclean: dnf clean all
+cmdinstall: dnf install
+cmdlist: dnf list --installed
+cmdpurge: dnf remove
+cmdremove: dnf remove
+cmdsearch: dnf search
+cmdshow: dnf info
+cmdupdate: dnf makecache
+cmdupgrade: dnf upgrade

@@ -56,10 +56,11 @@ modules:
   scripts:
   - finalize.sh
   - hyprland-defaults.sh
+  - apx-wallpaper.sh
 - type: os-release
   properties:
     NAME: ForgeOS
-    PRETTY_NAME: ForgeOS 0.5 Hyprland Alpha
+    PRETTY_NAME: ForgeOS 0.5.1 Hyprland Alpha
 - type: default-flatpaks@v2
   configurations:
   - scope: user

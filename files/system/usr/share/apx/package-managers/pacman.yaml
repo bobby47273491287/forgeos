@@ -1,0 +1,14 @@
+model: 2
+name: pacman
+needsudo: true
+builtin: true
+cmdautoremove: pacman -Rns
+cmdclean: pacman -Sc
+cmdinstall: pacman -S
+cmdlist: pacman -Q
+cmdpurge: pacman -Rns
+cmdremove: pacman -R
+cmdsearch: pacman -Ss
+cmdshow: pacman -Si
+cmdupdate: pacman -Syu
+cmdupgrade: pacman -Syu

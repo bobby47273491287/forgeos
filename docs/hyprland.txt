@@ -1,4 +1,4 @@
-ForgeOS 0.5 Hyprland Alpha - x86-64
+ForgeOS 0.5.1 Hyprland Alpha - x86-64
 Use a 16 GB or larger USB drive for physical media. Choose your account and password during setup.
 After installing, eject the ISO. Select ForgeOS Hyprland in the session menu before signing in.
 An accelerated Wayland graphics driver is recommended. If the tiling session fails, choose Plasma instead.

@@ -2,6 +2,7 @@ import {readFileSync} from 'node:fs'
 import assert from 'node:assert/strict'
 const src=readFileSync(new URL('../scripts/download-worker.js',import.meta.url),'utf8')
 const manifest={file:'test.iso',tag:'trial',sizes:[4,4,2],sha:'abc',editions:[{file:'extra.iso',sha:'other',size:10,deltaSize:4,spans:[[3,1,2],[0,2,2],[1,0,4],[3,2,2]]}]}
+manifest.current = [{...manifest.editions[0],file:'patch.iso'}]
 const code=src.replace('RELEASE_MANIFEST',JSON.stringify(manifest))
 const {default:worker}=await import('data:text/javascript;base64,'+Buffer.from(code).toString('base64'))
 globalThis.FixedLengthStream=class extends TransformStream {constructor(){super()}}
@@ -18,7 +19,7 @@ for(const [range,status,expected] of [[null,200,'abcdefghij'],['bytes=2-8',206,'
 console.log('Full stream, cross-part ranges, suffixes, resume and invalid ranges passed')
 
 for(const [range,expected] of [[null,'XYcdefghYZ'],['bytes=1-8','YcdefghY'],['bytes=-2','YZ']]){
- const response=await worker.fetch(new Request('https://example.org/download/extra.iso',{headers:range?{Range:range}:{}}))
+ const response=await worker.fetch(new Request('https://example.org/download/patch.iso',{headers:range?{Range:range}:{}}))
  assert.equal(response.status,range?206:200)
  assert.equal(await response.text(),expected)
 }

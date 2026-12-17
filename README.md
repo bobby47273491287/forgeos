@@ -1,4 +1,6 @@
-# ForgeOS 0.5 alpha
+# ForgeOS 0.5.1 alpha
+
+All four installers include [Apx Subsystems](https://forgeos-studio.pages.dev/help.html#apx) from Vanilla OS, ForgeOS wallpaper fallbacks and a text installer option. Apx uses Podman and Distrobox. Images download on demand. See [source and license](https://github.com/Vanilla-OS/apx/tree/v3.1.2).
 
 [Desktop comparison](https://forgeos-studio.pages.dev/#editions) · [Download installers](https://forgeos-studio.pages.dev/downloads.html) · [Install guide](https://forgeos-studio.pages.dev/install.html) · [AI Q&A](#ai-in-forgeos)
 
@@ -9,7 +11,7 @@ or password. See [installation guidance](docs/install.html).
 
 A Fedora-based gaming desktop with creator tools, straightforward backup setup, and a small control hub. **ForgeOS is a working name.** The four desktop editions target x86-64 desktops and laptops with AMD or Intel graphics and share a Bazzite base.
 
-**[Download ForgeOS 0.5 Alpha](https://forgeos-studio.pages.dev/#editions)** in KDE Plasma, GNOME, Hyprland or Harbour (macOS-inspired Plasma). This repository contains the build recipe, application source, validation tools, and CI workflows. The source ZIP is not an installer; the ISO is a separate artifact. See [current release notes](https://github.com/bobby47273491287/forgeos/releases/tag/v0.5.0-alpha) for its checksum and test limits. An image-signing public key is included; the previous builder disk is missing and the private key is unavailable. See [STATUS.md](STATUS.md) for verified results and remaining milestones.
+**[Download ForgeOS 0.5.1 Alpha](https://forgeos-studio.pages.dev/#editions)** in KDE Plasma, GNOME, Hyprland or Harbour (macOS-inspired Plasma). This repository contains the build recipe, application source, validation tools, and CI workflows. The source ZIP is not an installer; the ISO is a separate artifact. See [current release notes](https://github.com/bobby47273491287/forgeos/releases/tag/v0.5.0-alpha) for its checksum and test limits. An image-signing public key is included; the previous builder disk is missing and the private key is unavailable. See [STATUS.md](STATUS.md) for verified results and remaining milestones.
 
 ## Begin in three steps
 

@@ -1,0 +1,5 @@
+name: ubuntu
+base: docker.io/library/ubuntu:24.04
+packages: []
+pkgmanager: apt
+builtin: true

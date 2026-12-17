@@ -58,10 +58,11 @@ modules:
   scripts:
   - finalize.sh
   - gnome-defaults.sh
+  - apx-wallpaper.sh
 - type: os-release
   properties:
     NAME: ForgeOS
-    PRETTY_NAME: ForgeOS 0.5 GNOME Alpha
+    PRETTY_NAME: ForgeOS 0.5.1 GNOME Alpha
 - type: default-flatpaks@v2
   configurations:
   - scope: user
