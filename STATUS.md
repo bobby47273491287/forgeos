@@ -1,5 +1,9 @@
 # ForgeOS development log
 
+## 0.5.1 public alpha
+
+All four installers passed media checks and reached user creation in QEMU text mode. The images are unsigned and full graphical installation remains unverified. See [release notes](https://forgeos-studio.pages.dev/release.html) and [checksums](docs/SHA256SUMS.txt).
+
 ## 16 December 2026 - 0.5 desktop editions
 
 GNOME, Hyprland and Harbour passed media checks and reached user creation in QEMU text mode via the installer kernel and initrd. Full graphical installs remain unverified. Hyprland passed configuration validation but had rendering errors in a nested session. See [edition notes](docs/EDITIONS.md).

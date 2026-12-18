@@ -1,0 +1,4 @@
+2330422b14324863c0caaa233d0efed3bf45071699e6bad2ac2293a7af2e0293  forgeos-0.5.1-kde-alpha.iso
+9c0be57a90cd586890c5781bdfb88b5c80fbf7e7c939aafb6de1e63b1d9f60f8  forgeos-0.5.1-gnome-alpha.iso
+610aad3d6facf20ac7196d2a918a4791702104d678b924e5fe73be538185a69c  forgeos-0.5.1-hyprland-alpha.iso
+4eeed3a47d99a2acdba31c3b901b3eed71a008e6bb7a31d746b2911a2d4cde57  forgeos-0.5.1-harbour-alpha.iso

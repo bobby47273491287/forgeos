@@ -1,5 +1,7 @@
 # ForgeOS 0.5.1 alpha
 
+**Public alpha for testing.** [Release notes and known issues](https://forgeos-studio.pages.dev/release.html) · [SHA-256 checksums](docs/SHA256SUMS.txt)
+
 All four installers include [Apx Subsystems](https://forgeos-studio.pages.dev/help.html#apx) from Vanilla OS, ForgeOS wallpaper fallbacks and a text installer option. Apx uses Podman and Distrobox. Images download on demand. See [source and license](https://github.com/Vanilla-OS/apx/tree/v3.1.2).
 
 [Desktop comparison](https://forgeos-studio.pages.dev/#editions) · [Download installers](https://forgeos-studio.pages.dev/downloads.html) · [Install guide](https://forgeos-studio.pages.dev/install.html) · [AI Q&A](#ai-in-forgeos)
